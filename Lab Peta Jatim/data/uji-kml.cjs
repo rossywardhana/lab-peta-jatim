@@ -4,7 +4,15 @@
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 global.window = {};
-for (const file of ['./batas', './jalan', './siaga', '../indikator', '../assets/topo.min', '../kml'])
+for (const file of [
+  './batas',
+  './jalan',
+  './siaga',
+  './cerdas',
+  '../indikator',
+  '../assets/topo.min',
+  '../kml',
+])
   require(file + '.js');
 
 const { batas, roads, siaga, petaUI, createJatimKML, mapBoundariesForDisplay } = window;
@@ -43,7 +51,9 @@ function verify(xml, polygons, holes, lines) {
     const points = path.split(' ').map((s) => s.split(',').map(Number));
     assert.deepEqual(points[0], points[points.length - 1]);
     assert.ok(points.length >= 4);
-    const area = points.slice(1).reduce((sum, [x, y], i) => sum + points[i][0] * y - points[i][1] * x, 0);
+    const area = points
+      .slice(1)
+      .reduce((sum, [x, y], i) => sum + points[i][0] * y - points[i][1] * x, 0);
     assert.ok(type === 'outer' ? area > 0 : area < 0);
   }
   // xmllint memeriksa keseluruhan dokumen tanpa akses jaringan jika tersedia.
@@ -69,6 +79,38 @@ assert.ok(areas.includes('A &amp; B &lt; C'));
 verify(createJatimKML({ showAreas: false, showRoads: true, roads }), 0, 0, 236);
 assert.throws(() => createJatimKML({ showAreas: false, showRoads: false }));
 assert.equal(createJatimKML(options), both);
+
+// Poligon pendidikan membawa nilai tabel, terpisah dari titik WFS tanpa jenjang dan tahun.
+const { cerdas } = window;
+const schoolRows = petaUI.attachNames(cerdas.build(cerdas.raw, 'PK-PLK', 'Negeri'), batas.local);
+const period = 'Semester I 2026 · PK-PLK · Negeri';
+for (const metric of Object.values(cerdas.metrics('PK-PLK'))) {
+  const palette = Object.fromEntries(
+    schoolRows.map((r) => [
+      r.id,
+      r[metric.key] == null ? null : metric.colors[metric.cuts.filter((c) => r[metric.key] >= c).length],
+    ])
+  );
+  const output = createJatimKML({
+    ...options,
+    rows: schoolRows,
+    metric,
+    palette,
+    period,
+    showRoads: false,
+  });
+  verify(output, 201, 7, 0);
+  assert.ok(output.includes('Dinas Pendidikan') && output.includes(metric.label));
+  assert.equal(count(output, 'Point'), 0);
+  assert.doesNotMatch(output, /NPSN|NaN|Infinity|undefined/);
+  for (const r of schoolRows) {
+    const row = output.split('<Placemark><name>' + r.name + '</name>')[1].split('</Placemark>')[0];
+    assert.ok(row.includes('<Data name="Periode"><value>' + period + '</value>'));
+    const value = r[metric.key];
+    assert.ok(row.includes('<Data name="Nilai"><value>' + (value ?? '') + '</value>'));
+    assert.ok(row.includes(value == null ? 'Data kosong' : metric.format(value)));
+  }
+}
 
 if (process.argv[2]) {
   const full = JSON.parse(require('node:fs').readFileSync(process.argv[2], 'utf8'));

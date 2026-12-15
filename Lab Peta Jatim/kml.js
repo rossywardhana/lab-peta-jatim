@@ -20,12 +20,23 @@
     seekers: ['orang', 'Disnakertrans'],
     placed: ['orang', 'Disnakertrans'],
     ratio: ['lowongan per 100 pencari', 'Disnakertrans'],
-    per100k: ['puskesmas per 100.000 penduduk', 'Dinas Kesehatan dan Dinas Pemberdayaan Perempuan, Perlindungan Anak dan Kependudukan'],
+    perTeacher: ['siswa per guru', 'Dinas Pendidikan'],
+    perSchool: ['siswa per lembaga', 'Dinas Pendidikan'],
+    students: ['siswa', 'Dinas Pendidikan'],
+    teachers: ['guru', 'Dinas Pendidikan'],
+    schools: ['lembaga', 'Dinas Pendidikan'],
+    per100k: [
+      'puskesmas per 100.000 penduduk',
+      'Dinas Kesehatan dan Dinas Pemberdayaan Perempuan, Perlindungan Anak dan Kependudukan',
+    ],
     perArea: ['puskesmas per 1.000 km²', 'Dinas Kesehatan dan Satu Peta'],
     clinics: ['unit', 'Dinas Kesehatan'],
     inpatient: ['unit rawat inap', 'Dinas Kesehatan'],
     outpatient: ['unit non rawat inap', 'Dinas Kesehatan'],
-    perClinic: ['jiwa per puskesmas', 'Dinas Kesehatan dan Dinas Pemberdayaan Perempuan, Perlindungan Anak dan Kependudukan'],
+    perClinic: [
+      'jiwa per puskesmas',
+      'Dinas Kesehatan dan Dinas Pemberdayaan Perempuan, Perlindungan Anak dan Kependudukan',
+    ],
   };
   const code = (f) => f.properties['Kode Kabupaten'].replace('.', '');
   const polygons = (f) =>
@@ -79,7 +90,9 @@
       0
     );
     if (count <= 100000 || !window.reduceBorders) return boundaries;
-    const reduced = new Map(window.reduceBorders(boundaries).features.map((f) => [code(f), polygons(f)]));
+    const reduced = new Map(
+      window.reduceBorders(boundaries).features.map((f) => [code(f), polygons(f)])
+    );
     const features = boundaries.features.map((f) => {
       const simple = reduced.get(code(f));
       const parts = polygons(f).map((part, i) =>

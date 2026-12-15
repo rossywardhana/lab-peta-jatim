@@ -4,7 +4,7 @@
 
 Buka [index.html](index.html) dengan klik dua kali. Jika menerima ZIP, ekstrak dulu seluruh isinya. Dalam paket **Demo Peta Jatim**, pertahankan folder **Lab Peta Jatim** di samping **Atlas Jatim** karena keduanya berbagi tampilan dan navigasi. Peta, tabel, latihan, dan simulasi berjalan tanpa server atau internet.
 
-Di paket lengkap, gunakan bilah atas untuk langsung berpindah antara **Atlas Jatim**, **Jatim Hijau**, **Jatim Siaga**, **Jatim Sehat**, dan **Google Maps**. Jika membuka rincian kabupaten atau kota, tutup dialog lalu pilih dashboard tujuan untuk menjelajahi wilayah yang sama. Menu khusus Atlas berada di bawah ilustrasi. Pada peta, warna biru yang lebih pekat berarti nilai indikator lebih tinggi.
+Di paket lengkap, gunakan bilah atas untuk langsung berpindah antara **Atlas Jatim**, **Jatim Hijau**, **Jatim Siaga**, **Jatim Sehat**, **Jatim Cerdas**, dan **Google Maps**. Jika membuka rincian kabupaten atau kota, tutup dialog lalu pilih dashboard tujuan untuk menjelajahi wilayah yang sama. Menu khusus Atlas berada di bawah ilustrasi. Pada peta, warna biru yang lebih pekat berarti nilai indikator lebih tinggi.
 
 **Google Maps** membawa indikator pasar kerja, gender, dan pilihan wilayah. Tautan di dialog rincian membuka tab baru. Untuk menjadikan Google Maps sebagai peta dasar di halaman itu, aktifkan kunci browser Maps JavaScript API saat terhubung ke internet. Tanpa kunci, aplikasi menampilkan pratinjau lokal Satu Peta.
 

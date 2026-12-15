@@ -1427,3 +1427,13 @@ footer button:hover {
     gap: 4px;
   }
 }
+
+.school-marker {
+  cursor: pointer;
+  pointer-events: all;
+}
+.school-marker:hover circle:last-of-type,
+.school-marker:focus-visible circle:last-of-type {
+  stroke: #ffc645;
+  stroke-width: 3px;
+}

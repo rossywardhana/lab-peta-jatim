@@ -137,12 +137,17 @@ body[data-topic='beranda'] {
   --tone: #7349b3;
   --tint: #f2ebfd;
 }
+.cerdas {
+  --tone: #996000;
+  --tint: #fff6d9;
+}
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--gap);
 }
 .card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -155,7 +160,7 @@ body[data-topic='beranda'] {
   position: relative;
   overflow: hidden;
   background: var(--tint);
-  height: clamp(158px, 13.5vw, 208px);
+  height: clamp(141px, 11.5vw, 175px);
 }
 .preview canvas {
   display: block;
@@ -219,6 +224,9 @@ h3 {
   color: var(--tone);
   font-size: 13px;
   font-weight: 750;
+}
+.card-foot b {
+  font-weight: inherit;
 }
 .card-foot span:first-child svg {
   transition: transform 0.24s;
@@ -327,12 +335,13 @@ html:has(dialog[open]) {
   display: block;
   border-radius: 12px;
 }
-@media (max-width: 1200px) {
+@container (max-width: 263px) {
   .content {
     padding: 16px 14px;
   }
   .reading {
     padding: 10px;
+    font-size: 12px;
   }
   .card-foot span:last-child {
     font-size: 11.5px;
@@ -341,17 +350,56 @@ html:has(dialog[open]) {
     font-size: 12px;
   }
 }
-@media (min-width: 1011px) and (max-width: 1120px) {
-  .card-foot span:last-child svg {
+@container (max-width: 240px) {
+  .card-foot b {
     display: none;
   }
+  .topic {
+    font-size: 11px;
+    left: 10px;
+    bottom: 9px;
+    padding: 5px 8px;
+  }
+  .reading {
+    font-size: 11.5px;
+    min-height: 76px;
+    grid-template-rows: 1fr auto;
+    text-wrap: balance;
+  }
 }
-@media (max-width: 1010px) {
+@media (min-width: 811px) and (max-width: 1079px) {
+  .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cards .card {
+    grid-column: span 2;
+  }
+  .cards .card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .preview {
+    height: clamp(156px, 18.5vw, 188px);
+  }
+}
+@media (min-width: 581px) and (max-width: 810px) {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .preview {
-    height: clamp(165px, 23.7vw, 222px);
+    height: clamp(165px, 24vw, 198px);
+  }
+  .cards .card:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .cards .card:last-child .preview {
+    width: calc((100% - var(--gap)) / 2);
+    min-height: clamp(165px, 24vw, 198px);
+    height: auto;
+  }
+  .cards .card:last-child canvas {
+    position: absolute;
+    inset: 0;
   }
   .content {
     padding: 18px;
@@ -363,9 +411,9 @@ html:has(dialog[open]) {
     font-size: 13px;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   :root {
-    scroll-padding-top: 118px;
+    scroll-padding-top: 126px;
   }
 }
 @media (max-width: 845px) {
@@ -457,7 +505,11 @@ html:has(dialog[open]) {
     width: 100%;
   }
   .attribution {
-    font-size: 11px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .attribution svg:last-child {
+    display: none;
   }
   .topic {
     font-size: 11.5px;

@@ -72,10 +72,17 @@
       land: '#dfd4ef',
       grid: '#7f5caa24',
     },
+    perTeacher: {
+      ...window.cerdas.metrics('SMK').perTeacher,
+      label: 'Siswa SMK per guru',
+      values: index(window.cerdas.build(window.cerdas.raw, 'SMK', 'Semua'), (r) => r.perTeacher),
+      land: '#f5e7be',
+      grid: '#ac863b24',
+    },
   };
 
   // Peta kecil memakai proyeksi yang sama dengan dashboard. Geometri dibuat sekali,
-  // lalu dipakai bersama untuk keempat tema dan saat ukuran kartu berubah.
+  // lalu dipakai bersama untuk semua tema dan saat ukuran kartu berubah.
   const rad = Math.cos((7.5 * Math.PI) / 180);
   const point = ([lon, lat]) => [(lon - 112.85) * rad, -lat - 7.72];
   function line(path, ring, close = true) {
@@ -204,7 +211,7 @@
         all('.reading')
           .map((n) => n.innerText)
           .join('. ')
-      : 'Empat dashboard untuk seluruh Jawa Timur.';
+      : 'Lima dashboard untuk seluruh Jawa Timur.';
   }
   region.onchange = () => {
     refresh();

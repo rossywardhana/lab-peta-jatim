@@ -4,6 +4,10 @@
   const sessions = new Map();
   const symbols = {
     employment: 'briefcase-business',
+    students: 'graduation-cap',
+    teachers: 'users',
+    schools: 'school',
+    schoolPoints: 'map-pin',
     clinics: 'hospital',
     waste: 'recycle',
     water: 'droplet',
@@ -15,6 +19,10 @@
   };
   const shortNames = {
     employment: 'Pasar kerja terdaftar',
+    students: 'Siswa menurut jenjang dan status sekolah',
+    teachers: 'Guru menurut jenjang dan status sekolah',
+    schools: 'Jumlah lembaga pendidikan',
+    schoolPoints: 'Lokasi sekolah',
     clinics: 'Puskesmas menurut jenis pelayanan',
     waste: 'Sampah terkelola',
     water: 'Indeks kualitas air',
@@ -47,6 +55,15 @@
       urls: window.batas.urls,
       note: 'Skala 1:250.000, WGS 84. Satu Peta mengirim 10, 10, 10, lalu 8 wilayah. Kode tanpa titik di tabel dicocokkan dengan kode bertitik pada peta.',
     });
+    if (topic === 'cerdas') {
+      const source = window.cerdas.pointSource;
+      list.push({
+        ...source,
+        key: 'schoolPoints',
+        urls: [source.url],
+        summary: '4.000 titik sekolah · WFS',
+      });
+    }
     if (topic === 'siaga' || document.body.dataset.topic === 'maps')
       list.push({
         ...window.roadSource,
@@ -113,7 +130,11 @@
     if (new Set(rows.map((r) => r.id)).size !== codes.size || rows.some((r) => !codes.has(r.id))) {
       throw new Error('Kode tabel dan peta tidak cocok.');
     }
-    let roads, received;
+    let roads, received, points;
+    if (topic === 'cerdas') {
+      report('schoolPoints', 'Mengambil lokasi sekolah dari Satu Peta…');
+      points = window.sekolah.build(await read(window.cerdas.pointSource.url, signal));
+    }
     if (topic === 'siaga' || document.body.dataset.topic === 'maps') {
       report('routes', 'Mengambil garis dari Satu Peta…');
       const geo = await read(window.roadSource.url, signal);
@@ -128,7 +149,7 @@
         second: '2-digit',
         hourCycle: 'h23',
       }).format(new Date()) + ' WIB';
-    return { payload: { rows, boundaries, roads, updated }, received };
+    return { payload: { rows, raw, boundaries, roads, points, updated }, received };
   }
 
   // Hanya ikon dan struktur tetap yang ditulis sebagai HTML. Isi dan URL memakai API DOM.
@@ -222,11 +243,11 @@
   // Beranda menampilkan satu daftar tanpa mengulang tabel penduduk dan batas wilayah.
   window.renderSourceCatalog = function (container) {
     const items = new Map();
-    for (const topic of ['kerja', 'hijau', 'siaga', 'sehat']) {
+    for (const topic of ['kerja', 'hijau', 'siaga', 'sehat', 'cerdas']) {
       for (const item of sourceList(topic)) items.set(item.key, item);
     }
     const tables = [...items.values()].filter((item) => item.meta);
-    const layers = [items.get('borders'), items.get('routes')];
+    const layers = [...items.values()].filter((item) => !item.meta);
     container.replaceChildren(...[...tables, ...layers].map(sourceItem));
     return { tables: tables.length, layers: layers.length };
   };
@@ -239,7 +260,7 @@
     dialog.innerHTML = `
       <div class="src-top">
         <div><h2 id="src-title">Sumber data &amp; API</h2>
-        <p>${{ kerja: 'Pasar kerja', siaga: 'Jatim Siaga', hijau: 'Jatim Hijau', sehat: 'Jatim Sehat' }[topic]} · Open Data &amp; Satu Peta</p></div>
+        <p>${{ kerja: 'Pasar kerja', siaga: 'Jatim Siaga', hijau: 'Jatim Hijau', sehat: 'Jatim Sehat', cerdas: 'Jatim Cerdas' }[topic]} · Open Data &amp; Satu Peta</p></div>
         <button type="button" class="src-close" aria-label="Tutup" autofocus>${window.icon('x')}</button>
       </div>
       <div class="src-state">
@@ -262,7 +283,14 @@
       const session = sessions.get(topic);
       current.textContent = session
         ? 'Data API · ' + session.updated
-        : 'Salinan lokal · 14 Desember 2026';
+        : topic === 'cerdas'
+          ? 'Salinan lokal · 15 Desember 2026'
+          : 'Salinan lokal · 14 Desember 2026';
+      const schools = list.find((item) => item.key === 'schoolPoints');
+      if (schools)
+        schools.summary =
+          (session?.points ?? window.sekolah.local.length).toLocaleString('id-ID') +
+          ' titik sekolah · WFS';
       const road = list.find((item) => item.key === 'routes');
       if (road) {
         const drawn = session?.drawn ?? window.roads.features.length;
@@ -346,15 +374,16 @@
         apply(payload);
         sessions.set(topic, {
           updated: payload.updated,
+          points: payload.points?.length,
           drawn: payload.roads?.features.length,
           received,
         });
         display();
-        if (payload.roads) {
-          const row = list.find((item) => item.key === 'routes');
-          panel.children[list.length - 1].querySelector('.src-name span').textContent =
-            row.year + ' · ' + row.summary;
-        }
+        list.forEach((row, index) => {
+          if (!row.meta)
+            panel.children[index].querySelector('.src-name span').textContent =
+              row.year + ' · ' + row.summary;
+        });
         dialog.dataset.state = 'ok';
         status.textContent = 'Data 38 wilayah berhasil diperbarui untuk sesi ini.';
       } catch (error) {

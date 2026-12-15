@@ -1,6 +1,6 @@
 # Lab Peta Jatim
 
-Tiga demo dan satu halaman Google Maps untuk mempraktikkan cara menggabungkan tabel [Open Data Jatim](https://opendata.jatimprov.go.id/) dengan peta [Satu Peta Jatim](https://satupeta.jatimprov.go.id/). Peserta bisa memeriksa data, mengubah skenario, dan menulis satu ide riset.
+Empat demo dan satu halaman Google Maps untuk mempraktikkan cara menggabungkan tabel [Open Data Jatim](https://opendata.jatimprov.go.id/) dengan peta [Satu Peta Jatim](https://satupeta.jatimprov.go.id/). Peserta bisa memeriksa data, mengubah skenario, dan menulis satu ide riset.
 
 **[Buka aplikasi](index.html) · [Google Maps](maps.html) · [Daftar sumber dan tautan API](SUMBER.md)**
 
@@ -8,10 +8,10 @@ Tiga demo dan satu halaman Google Maps untuk mempraktikkan cara menggabungkan ta
 
 1. Jika memakai ZIP, ekstrak seluruh folder **Lab Peta Jatim**. Biarkan folder `assets` dan `data` berdampingan dengan `index.html`.
 2. Buka `index.html` di peramban modern. Pengujian dilakukan di Chrome. Peta lokal, tabel, kuis, dan ekspor dapat digunakan tanpa internet, instalasi, atau akun. Google Maps dan pembaruan API memerlukan internet.
-3. Pilih [Jatim Hijau](index.html#hijau), [Jatim Siaga](index.html#siaga), [Jatim Sehat](sehat.html), atau [Google Maps](maps.html) di bilah atas. Paket **Demo Peta Jatim** juga menampilkan **Atlas Jatim** untuk pasar kerja. Tutup dialog rincian lalu klik nama dashboard lain untuk melihat daerah yang sama. Tombol **Panduan** menjelaskan cara membaca angka sesuai demo aktif.
+3. Pilih [Jatim Hijau](index.html#hijau), [Jatim Siaga](index.html#siaga), [Jatim Sehat](sehat.html), [Jatim Cerdas](cerdas.html), atau [Google Maps](maps.html) di bilah atas. Paket **Demo Peta Jatim** juga menampilkan **Atlas Jatim** untuk pasar kerja. Tutup dialog rincian lalu klik nama dashboard lain untuk melihat daerah yang sama. Tombol **Panduan** menjelaskan cara membaca angka sesuai demo aktif.
 4. Buka **Sumber API**, lalu pilih satu sumber. Tunjukkan produsen, periode, unit, halaman dataset, dan alamat permintaan. Klik **Data**, **Metadata**, atau **GeoJSON WFS** untuk membuka respons asli di tab baru. Gunakan **Salin URL** untuk berbagi tautan.
 
-Saat dibuka, aplikasi memakai salinan tanggal **14 Desember 2026**. Jika internet tersedia, tekan **Ambil dari API**. Aplikasi mengambil ulang periode demo untuk topik aktif, memeriksa kecocokan tabel dan geometri, lalu memperbarui peta. Batas wilayah versi penuh cukup besar. Batalkan pengambilan jika koneksi lambat. Kegagalan koneksi atau perubahan struktur sumber tidak mengganti data yang sedang ditampilkan.
+Saat dibuka, aplikasi memakai salinan tanggal **14–15 Desember 2026**. Jika internet tersedia, tekan **Ambil dari API**. Aplikasi mengambil ulang periode demo untuk topik aktif, memeriksa kecocokan tabel dan geometri, lalu memperbarui peta. Batas wilayah versi penuh cukup besar. Batalkan pengambilan jika koneksi lambat. Kegagalan koneksi atau perubahan struktur sumber tidak mengganti data yang sedang ditampilkan.
 
 Pembaruan dan draf peserta hanya berlaku selama halaman terbuka. Unduh hasil sebelum memuat ulang. Muat ulang halaman untuk kembali ke salinan lokal.
 
@@ -82,9 +82,19 @@ Skenario ini merupakan latihan. Besaran dana dan bobot dipilih untuk demonstrasi
 5. Klik **Tampilkan semua** untuk melihat 38 wilayah. Pilih urutan tertinggi atau terendah, cari nama atau kode, lalu klik nama untuk memilih wilayah di peta. Kedua tombol CSV mengunduh semua baris yang sesuai pencarian. Peringkat dihitung untuk seluruh provinsi. Nilai sama berbagi peringkat.
 6. **Lihat di Google Maps** pada panel rincian membawa wilayah dan indikator angka ke peta dasar. Layer LISA hanya ada di dashboard Jatim Sehat.
 
-## 4. Google Maps sebagai peta dasar
+## 4. Jatim Cerdas
 
-Buka [Jelajah Jawa Timur](maps.html). Peta dasar Google dan poligon kabupaten/kota menggunakan satu tampilan. Saat peta digeser atau diperbesar, warna wilayah dan garis jalan mengikuti koordinatnya. Google Maps menggambar latar, Satu Peta Jatim memasok bentuk wilayah dan jaringan jalan, sedangkan Open Data Jatim memasok nilai indikator.
+1. Buka [Pemerataan Pendidikan](cerdas.html). Tanpa pilihan wilayah dari beranda, contoh awal adalah **Kab. Sidoarjo**, jenjang **SMK**, negeri dan swasta. Pilih **SMA**, **SMK**, atau **PK-PLK** (Pendidikan Khusus dan Pendidikan Layanan Khusus) untuk mengganti kelompok siswa, guru, dan lembaga.
+2. Pada **Siswa per guru**, bandingkan Kab. Sidoarjo (22,55) dan Kab. Sumenep (7,84) dengan keseluruhan SMK di Jawa Timur (16,38). Rasio provinsi membagi total 785.052 siswa dengan 47.933 guru. Satu guru dapat mengajar beberapa kelas. Rasio ini saja belum cukup untuk menilai mutu atau kekurangan guru.
+3. Kembali ke Sidoarjo. Di **Simulasi penambahan guru**, tambahkan 50 guru. Dengan 43.192 siswa tetap, jumlah guru naik dari 1.915 menjadi 1.965 dan rasio simulasi menjadi 21,98. **Atur ulang** mengembalikan tambahan ke nol. Skenario hanya mengubah hasil simulasi. Peta, peringkat dan unduhan CSV tetap memakai angka sumber.
+4. Ganti indikator ke **Siswa per lembaga** atau salah satu dari tiga jumlah. Peringkat dan warna mengikuti indikator. Cari nama atau kode kabupaten/kota di tabel. CSV menyertakan semua baris yang cocok, termasuk yang belum tampil. Rasio tanpa pembagi ditandai arsiran pada peta dan tanda pisah di tabel.
+5. Pilih **Lokasi sekolah**. Untuk menelusuri seluruh Jawa Timur, pilih **Semua wilayah** dan **Semua status**. Klik angka pada peta untuk membuka kelompok lokasi yang berdekatan. Coba ketik NPSN `20526020`, lalu klik nama sekolah untuk melihat titik, status, kecamatan, dan koordinat. Klik **Indikator** untuk kembali ke peta tematik.
+6. Lapisan Satu Peta mencatat 4.000 NPSN. Tiga tabel Dinas Pendidikan semester I 2026 mencakup total 4.079 lembaga. Data titik tidak memuat jenjang atau tahun. Selisih tersebut tidak cukup untuk menyatakan bahwa ada 79 sekolah yang belum dipetakan. [Buka catatan sumber](SUMBER.md#jatim-cerdas).
+7. **Lihat di Google Maps** membawa indikator, jenjang, status, wilayah dan pilihan titik. Pada peta Google, filter jenjang hanya memengaruhi warna wilayah. Status berlaku untuk wilayah dan titik. Ekspor KML menyertakan lapisan poligon dan garis yang aktif, tanpa titik sekolah.
+
+## 5. Google Maps sebagai peta dasar
+
+Buka [Jelajah Jawa Timur](maps.html). Peta dasar Google dan poligon kabupaten/kota menggunakan satu tampilan. Saat peta digeser atau diperbesar, warna wilayah dan garis jalan mengikuti koordinatnya. Google Maps menggambar latar, Satu Peta Jatim memasok bentuk wilayah, jaringan jalan, dan lokasi sekolah, sedangkan Open Data Jatim memasok nilai indikator.
 
 ### Mengaktifkan Google Maps
 
@@ -106,7 +116,7 @@ python3 -m http.server 8080 --bind 127.0.0.1
 3. Nyalakan kembali poligon dan pilih **Lowongan per 100 pencari**. Ubah pilihan jenis kelamin. Tunjukkan perbedaan antara rasio wilayah dan rasio seluruh provinsi.
 4. Klik **Sumber API** untuk melihat URL asli. **Ambil dari API** memperbarui tabel topik terpilih, batas, dan jaringan jalan pada peta yang sama. Tab lain memiliki sesi data sendiri.
 
-**Lima belas indikator** mencakup lingkungan, jalan, risiko bencana, penduduk, puskesmas, dan pasar kerja. Jatim Sehat dan Jatim Siaga memakai tabel penduduk yang sama. Ambang legenda tetap per indikator. Aplikasi menjumlahkan penduduk, kilometer rusak, dan jumlah catatan pasar kerja. Persentase dan indeks memakai rerata sederhana wilayah dengan data. Rasio provinsi menggunakan total pembilang dibagi total penyebut, kemudian dikalikan faktor satuan jika perlu. Peringkat dihitung dari nilai terbesar. Angka sama berbagi peringkat.
+**Dua puluh indikator** mencakup lingkungan, jalan, risiko bencana, penduduk, puskesmas, pendidikan, dan pasar kerja. Jatim Sehat dan Jatim Siaga memakai tabel penduduk yang sama. Ambang indikator pendidikan dibedakan untuk PK-PLK. Aplikasi menjumlahkan penduduk, kilometer rusak, dan jumlah catatan pasar kerja. Persentase dan indeks memakai rerata sederhana wilayah dengan data. Rasio provinsi menggunakan total pembilang dibagi total penyebut, kemudian dikalikan faktor satuan jika perlu. Peringkat dihitung dari nilai terbesar. Angka sama berbagi peringkat.
 
 Dari rincian Jatim Hijau atau Jatim Siaga, klik **Google Maps** untuk membawa wilayah yang dipilih. Tampilan prioritas Siaga membuka indikator jalan rusak. Halaman ini memakai angka asli. Untuk paket gabungan, pertahankan folder **Atlas Jatim** dan **Lab Peta Jatim** berdampingan. Tautan dari Atlas membawa indikator pasar kerja, jenis kelamin, serta kode wilayah bila tersedia. Saat peta Google aktif, navigasi menuju dashboard lain membuka tab baru agar sesi Google Maps tetap tersedia.
 
@@ -134,9 +144,11 @@ Pilih **Unduh → Batas dan data wilayah**. Pada GeoJSON hasil gabungan, buka sa
 | Berkas | Peran |
 | --- | --- |
 | [index.html](index.html), [style.css](style.css), [app.js](app.js) | Halaman, tampilan, kendali antardemo, detail wilayah, dan ekspor |
-| [assets/dashboard.js](assets/dashboard.js), [assets/dashboard.css](assets/dashboard.css) | Navigasi, pilihan wilayah, tampilan judul, dan ringkasan di beranda serta keempat dashboard |
+| [assets/dashboard.js](assets/dashboard.js), [assets/dashboard.css](assets/dashboard.css) | Navigasi, pilihan wilayah, tampilan judul, dan ringkasan di beranda serta kelima dashboard |
+| [cerdas.html](cerdas.html), [cerdas.js](cerdas.js), [cerdas.css](cerdas.css) | Pendidikan, peringkat dan simulasi guru |
+| [school-layer.js](school-layer.js), [wilayah.css](wilayah.css) | Pengelompokan titik di kedua peta serta tampilan wilayah dan peringkat |
 | [sehat.html](sehat.html), [sehat.js](sehat.js), [sehat.css](sehat.css) | Peta Puskesmas, klaster LISA dan tabel peringkat |
-| [maps.html](maps.html), [maps.js](maps.js), [maps.css](maps.css), [google-layer.js](google-layer.js) | Peta dasar Google Maps dan pengaturan dua lapisan GeoJSON |
+| [maps.html](maps.html), [maps.js](maps.js), [maps.css](maps.css), [google-layer.js](google-layer.js) | Peta dasar Google Maps beserta batas, jalan, dan titik sekolah |
 | [kml.js](kml.js) | Penyederhanaan geometri dan ekspor lapisan terpilih |
 | [model.js](model.js), [map.js](map.js), [indikator.js](indikator.js) | Analisis, simulasi, dan interaksi peta SVG |
 | [sumber.js](sumber.js), [sumber.css](sumber.css) | Panel sumber, validasi metadata, dan pembaruan API |
@@ -150,9 +162,12 @@ Pengujian pengembangan bersifat opsional. Jika Node.js tersedia, jalankan dari f
 node data/uji-hijau.cjs
 node data/uji-siaga.cjs
 node data/uji-sehat.cjs
+node data/uji-cerdas.cjs
 node data/uji-kerja.cjs
 node data/uji-kml.cjs
 node data/uji-model.cjs
 ```
+
+Untuk memeriksa kesesuaian tiga tabel dan titik pendidikan dengan layanan daring, jalankan `node data/uji-cerdas.cjs --online` dengan Node.js 18 atau lebih baru.
 
 Saat mengutip hasil, cantumkan nama produsen, judul dataset, periode, tanggal akses, lapisan peta, dan pilihan analisis. Salin tautan dari [daftar sumber](SUMBER.md) atau panel **Sumber API**.

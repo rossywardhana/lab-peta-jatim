@@ -1,4 +1,4 @@
-/* Tampilan bersama beranda, empat dashboard dan Google Maps. */
+/* Tampilan bersama beranda, lima dashboard dan Google Maps. */
 @font-face {
   font-family: 'Plus Jakarta Sans';
   src: url('jakarta.woff2') format('woff2');
@@ -152,6 +152,9 @@ button:disabled {
 [data-dashboard='sehat'] {
   --glow: #d4bbff;
 }
+[data-dashboard='cerdas'] {
+  --glow: #ffdb67;
+}
 [data-dashboard='maps'] {
   --glow: #8bddff;
 }
@@ -194,7 +197,7 @@ button:disabled {
 .bar .actions {
   gap: clamp(4px, 0.8vw, 16px);
 }
-@media (max-width: 1280px) {
+@media (max-width: 1460px) {
   .bar nav {
     gap: 1px;
   }
@@ -210,7 +213,7 @@ button:disabled {
     padding-inline: 11px;
   }
 }
-@media (max-width: 1130px) {
+@media (max-width: 1280px) {
   .bar {
     height: 64px;
   }
@@ -233,7 +236,7 @@ button:disabled {
     display: none;
   }
 }
-@media (min-width: 861px) and (max-width: 1010px) {
+@media (min-width: 901px) and (max-width: 1080px) {
   .bar nav a .icon {
     display: none;
   }
@@ -251,7 +254,7 @@ button:disabled {
     font-size: 12px;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .bar {
     height: auto;
     flex-wrap: wrap;
@@ -281,7 +284,7 @@ button:disabled {
     text-align: center;
   }
 }
-@media (max-width: 620px) {
+@media (max-width: 700px) {
   .bar nav {
     height: 58px;
   }
@@ -296,12 +299,23 @@ button:disabled {
     height: 18px;
   }
 }
+@media (max-width: 510px) {
+  .bar nav a {
+    font-size: 11px;
+    min-width: 0;
+  }
+  .bar nav {
+    height: 68px;
+  }
+  .bar nav a span {
+    max-width: 7ch;
+    white-space: normal;
+    line-height: 1.24;
+  }
+}
 @media (max-width: 475px) {
   .bar .plain span {
     display: none;
-  }
-  .bar nav a {
-    font-size: 11px;
   }
 }
 @media (max-width: 405px) {
@@ -315,14 +329,6 @@ button:disabled {
   .bar .btn {
     padding: 0 8px;
     font-size: 11px;
-  }
-  .bar nav {
-    height: 68px;
-  }
-  .bar nav a span {
-    max-width: 7ch;
-    white-space: normal;
-    line-height: 1.24;
   }
 }
 @media (max-width: 355px) {

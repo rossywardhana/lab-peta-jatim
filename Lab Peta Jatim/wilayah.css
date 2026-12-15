@@ -1,0 +1,242 @@
+/* Panel wilayah dan tabel peringkat untuk Jatim Sehat dan Jatim Cerdas. */
+.select-wrap {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-width: 0;
+}
+.select-wrap svg {
+  color: var(--accent);
+  flex: none;
+}
+.select-wrap svg:last-child {
+  position: absolute;
+  right: 10px;
+  width: 16px;
+  pointer-events: none;
+}
+.select-wrap select {
+  cursor: pointer;
+  appearance: none;
+  min-width: 0;
+  border-radius: 9px;
+  font-weight: 685;
+  letter-spacing: -0.18px;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0 33px 0 37px;
+  height: 37px;
+  background: #faf9fd;
+  font-size: 13px;
+}
+.select-wrap select:hover {
+  border-color: #ad9dca;
+}
+.select-wrap svg:first-child {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+#indicator {
+  width: 253px;
+}
+#indicator:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+#analysisPanel {
+  padding-inline: var(--edge);
+}
+#analysisPanel .cardhead {
+  padding-inline: 0;
+}
+#analysisPanel .cardhead label {
+  flex: 1;
+}
+#district {
+  font-weight: 760;
+  letter-spacing: -0.65px;
+  font-size: clamp(16px, 1.26vw, 19px);
+  width: 100%;
+  background: white;
+  border: 0;
+  padding-left: 27px;
+}
+#analysisPanel .select-wrap svg:first-child {
+  left: 0;
+  width: 20px;
+}
+#analysisPanel label:hover select {
+  background: var(--soft);
+}
+#districtMap {
+  margin: 10px 0 19px;
+  gap: 7px;
+}
+#mapPanel {
+  scroll-margin-top: 10px;
+}
+#selection {
+  stroke: #1c2b42;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2.2px;
+  fill: none;
+}
+#trace {
+  stroke-width: 1.7;
+  stroke: #113636;
+}
+.legend-single span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#mapCaption {
+  padding-top: 6px;
+}
+#mapCaption .tiny,
+#tableNote .tiny,
+#districtMap {
+  font-size: 12.5px;
+  color: var(--accent);
+}
+#mapCaption svg,
+#tableNote svg,
+#districtMap svg {
+  width: 15px;
+}
+#table tbody tr.selected td {
+  background: var(--soft);
+  color: #532e90;
+}
+#table .place {
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  font-size: 11px;
+  background: #f2f1f7;
+  color: #5b4782;
+  border-radius: 8px;
+}
+#table .selected .place {
+  background: var(--accent);
+  color: white;
+}
+.gauge {
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 170px;
+}
+.gauge span {
+  display: block;
+  height: 7px;
+  border-radius: 7px;
+  background: #efedf4;
+  flex: 1;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+}
+#table th:nth-child(2) {
+  text-align: left;
+}
+#tableNote {
+  align-items: baseline;
+}
+#tableNote button {
+  flex: none;
+}
+@media (max-width: 1010px) {
+  #mapPanel .select-wrap {
+    flex: 1;
+  }
+  #indicator {
+    width: 100%;
+  }
+}
+@media (max-width: 680px) {
+  #analysisPanel .cardhead {
+    min-height: 57px;
+  }
+  .legend-single {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #mapCaption .tiny {
+    font-size: 11.5px;
+  }
+  #table th:nth-child(n + 3),
+  #table td:nth-child(n + 3) {
+    display: none;
+  }
+  .gauge {
+    min-width: 0;
+  }
+  #table th:nth-child(2) {
+    text-align: right;
+    white-space: normal;
+  }
+  #table td:last-child {
+    text-align: right;
+  }
+  #table td button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+    white-space: normal;
+  }
+  #table td .place {
+    flex-shrink: 0;
+    text-align: center;
+  }
+  #table :is(td, th) {
+    font-size: 11.5px;
+    padding: 11px 12px;
+  }
+  .gauge span {
+    display: none;
+  }
+  .gauge {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 425px) {
+  .legend-single span {
+    font-size: 9.5px;
+  }
+  #tableTitle {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  #metrics .kpi-value {
+    font-size: 17px;
+  }
+  .legend-single span {
+    font-size: 9px;
+  }
+  #table :is(th, td) {
+    padding-inline: 8px;
+  }
+  #tableTitle .icon {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  .expanded #tags {
+    display: none;
+  }
+  .expanded .legend {
+    padding: 7px 13px;
+  }
+  .expanded .legend b {
+    display: none;
+  }
+  .expanded #mapCaption {
+    display: none;
+  }
+}

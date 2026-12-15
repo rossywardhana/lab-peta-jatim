@@ -19,11 +19,14 @@
     <script defer src="data/hijau.js"></script>
     <script defer src="data/siaga.js"></script>
     <script defer src="data/sehat.js"></script>
+    <script defer src="data/cerdas.js"></script>
+    <script defer src="data/sekolah.js"></script>
     <script defer src="data/kerja.js"></script>
     <script defer src="sumber.js"></script>
     <script defer src="model.js"></script>
     <script defer src="indikator.js"></script>
     <script defer src="map.js"></script>
+    <script defer src="school-layer.js"></script>
     <script defer src="google-layer.js"></script>
     <script defer src="kml.js"></script>
     <script defer src="maps.js"></script>
@@ -156,7 +159,11 @@
                   <button id="zoomOut" title="Perkecil" aria-label="Perkecil">
                     <i data-icon="minus"></i>
                   </button>
-                  <button id="homeMap" title="Atur ulang peta tematik" aria-label="Atur ulang peta tematik">
+                  <button
+                    id="homeMap"
+                    title="Atur ulang peta tematik"
+                    aria-label="Atur ulang peta tematik"
+                  >
                     <i data-icon="locate"></i>
                   </button>
                 </div>
@@ -209,6 +216,13 @@
                 <option value="seekers">Pencari kerja</option>
                 <option value="placed">Penempatan</option>
               </optgroup>
+              <optgroup label="Jatim Cerdas">
+                <option value="perTeacher">Siswa per guru</option>
+                <option value="perSchool">Siswa per lembaga</option>
+                <option value="students">Jumlah siswa</option>
+                <option value="teachers">Jumlah guru</option>
+                <option value="schools">Jumlah lembaga</option>
+              </optgroup>
             </select>
             <select id="year" aria-label="Tahun data lingkungan">
               <option>2023</option>
@@ -222,6 +236,18 @@
             </select>
             <span id="period" hidden></span>
           </div>
+          <div class="pickers" id="schoolFilters" hidden>
+            <select id="grade" aria-label="Jenjang pendidikan">
+              <option>SMK</option>
+              <option>SMA</option>
+              <option>PK-PLK</option>
+            </select>
+            <select id="status" aria-label="Status sekolah">
+              <option value="Semua">Semua status</option>
+              <option>Negeri</option>
+              <option>Swasta</option>
+            </select>
+          </div>
           <div class="layer-settings">
             <label
               ><input type="checkbox" id="areas" checked /><span>Batas dan warna wilayah</span
@@ -231,6 +257,16 @@
               ><input type="checkbox" id="lines" /><span>Jaringan jalan provinsi</span
               ><small id="roadCount"></small
             ></label>
+            <div id="schoolOption" hidden>
+              <label>
+                <input type="checkbox" id="points" aria-describedby="schoolNote" />
+                <span>Titik sekolah · Satu Peta</span><small id="pointCount"></small>
+              </label>
+              <p id="schoolNote"></p>
+              <div id="pointKey" hidden>
+                <span>Negeri</span><span>Swasta</span><span>Kelompok titik</span>
+              </div>
+            </div>
             <label id="opacityLabel"
               >Opasitas warna<input id="opacity" type="range" min="0" max="100" value="22" /><output
                 id="percent"
@@ -266,6 +302,18 @@
         <button class="box-btn" id="close" aria-label="Tutup"><i data-icon="x"></i></button>
       </div>
       <div class="popbody">
+        <section id="schoolDetails" hidden>
+          <p class="subtext">Satu Peta Jatim · Jenjang dan tahun tidak tercantum.</p>
+          <input
+            id="schoolFind"
+            type="search"
+            aria-label="Cari sekolah di kelompok titik ini"
+            placeholder="Cari nama, NPSN, atau kecamatan"
+            autocomplete="off"
+          />
+          <p id="schoolEmpty" hidden>Tidak ada sekolah yang cocok.</p>
+          <ul id="schoolList"></ul>
+        </section>
         <section id="how">
           <h3>Gunakan Google Maps sebagai peta dasar</h3>
           <p>
@@ -286,36 +334,49 @@
             yang dibatasi untuk situs ini. Penggunaan kunci standar mengikuti penagihan akun Google.
           </p>
           <p>
-            Pilih <b>Jalan</b>, <b>Satelit</b>, atau <b>Medan</b>. Masukkan kunci pada kolom aktivasi lalu
-            klik <b>Aktifkan</b>. Kunci dikirim ke Google untuk memuat peta dan tidak disimpan oleh aplikasi
-            setelah halaman dimuat ulang.
+            Pilih <b>Jalan</b>, <b>Satelit</b>, atau <b>Medan</b>. Masukkan kunci pada kolom aktivasi
+            lalu klik <b>Aktifkan</b>. Kunci dikirim ke Google untuk memuat peta dan tidak disimpan oleh
+            aplikasi setelah halaman dimuat ulang.
           </p>
           <p id="fileHint" hidden>
-            Jika kunci dibatasi menurut alamat situs, buka halaman ini melalui server lokal sesuai panduan.
-            Di Mac, gunakan <b>Jalankan Peta.command</b>.
+            Jika kunci dibatasi menurut alamat situs, buka halaman ini melalui server lokal sesuai
+            panduan. Di Mac, gunakan <b>Jalankan Peta.command</b>.
           </p>
           <h3>Atur lapisan pada satu peta</h3>
           <p>
-            Opasitas awal 22% menjaga nama tempat tetap terbaca. Geser ke kiri untuk melihat lebih
-            banyak detail peta dasar atau ke kanan untuk mempertegas warna wilayah. Matikan batas dan
-            warna untuk melihat jaringan jalan saja. Garis menunjukkan jalur jalan provinsi, tanpa
-            informasi titik kerusakan.
+            Opasitas awal 22% menjaga nama tempat tetap terbaca. Geser ke kiri untuk melihat lebih banyak
+            detail peta dasar atau ke kanan untuk mempertegas warna wilayah. Matikan batas dan warna
+            untuk melihat jaringan jalan saja. Garis menunjukkan jalur jalan provinsi, tanpa informasi
+            titik kerusakan.
           </p>
           <p>
-            Klik wilayah untuk melihat nilainya. Pilih <b>Seluruh Jatim</b> untuk kembali ke skala provinsi.
-            Warna makin pekat menunjukkan nilai lebih tinggi. Arsiran atau abu-abu menunjukkan data kosong.
-            Angka nol ikut dihitung.
+            Klik wilayah untuk melihat nilainya. Pilih <b>Seluruh Jatim</b> untuk kembali ke skala
+            provinsi. Warna makin pekat menunjukkan nilai lebih tinggi. Arsiran atau abu-abu menunjukkan
+            data kosong. Angka nol ikut dihitung.
           </p>
           <p>
             Persentase dan indeks memakai rerata wilayah. Panjang jalan rusak, penduduk, puskesmas, dan
-            catatan pasar kerja dijumlahkan. Rasio provinsi memakai total masing-masing indikator.
-            Untuk menghitung puskesmas per 100.000 jiwa, bagi seluruh puskesmas dengan jumlah penduduk
-            Jawa Timur lalu kalikan 100.000.
+            catatan pasar kerja dijumlahkan. Rasio provinsi memakai total masing-masing indikator. Untuk
+            menghitung puskesmas per 100.000 jiwa, bagi seluruh puskesmas dengan jumlah penduduk Jawa
+            Timur lalu kalikan 100.000.
+          </p>
+          <h3>Jatim Cerdas</h3>
+          <p>
+            Pilih indikator pendidikan, jenjang, dan status sekolah. Warna wilayah mengikuti data
+            semester I 2026 dari Dinas Pendidikan. Rasio memakai jumlah siswa dibagi jumlah guru atau
+            lembaga. Penyebut nol menghasilkan rasio kosong.
           </p>
           <p>
-            Tanpa kunci atau koneksi internet, <b>Lokal</b> menampilkan peta tematik dari Satu Peta Jatim.
-            Untuk memakai lapisan di
-            <a href="https://mymaps.google.com/" target="_blank" rel="noopener noreferrer">Google My Maps</a
+            Aktifkan <b>Titik sekolah</b> untuk melihat lokasi dari Satu Peta. Pilih titik atau angka
+            kelompok untuk membaca nama, NPSN, dan status sekolah. Hanya filter status yang berlaku pada
+            titik karena sumber lokasi tidak mencantumkan jenjang dan tahun. KML memuat wilayah dan garis
+            jalan yang aktif. Titik sekolah tidak disertakan.
+          </p>
+          <p>
+            Tanpa kunci atau koneksi internet, <b>Lokal</b> menampilkan peta tematik dari Satu Peta
+            Jatim. Untuk memakai lapisan di
+            <a href="https://mymaps.google.com/" target="_blank" rel="noopener noreferrer"
+              >Google My Maps</a
             >, klik <b>Unduh KML</b>, lalu impor berkasnya ke peta Anda.
           </p>
           <button class="btn primary" data-sources>Sumber API</button>

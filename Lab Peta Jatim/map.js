@@ -1,5 +1,5 @@
 // Peta SVG lokal. Proyeksi silinder sederhana dengan lintang acuan 7,5° LS.
-function createMap({ show, tip, boundaries, roads, highlight }) {
+function createMap({ show, tip, boundaries, roads, highlight, onView, maxZoom = 9 }) {
   const $ = (id) => document.getElementById(id);
   const map = $('map'),
     box = $('canvas'),
@@ -177,8 +177,12 @@ function createMap({ show, tip, boundaries, roads, highlight }) {
     const km = [100, 50, 25, 10, 5, 2, 1].find((k) => (k * s) / 111.2 <= 90) || 1;
     $('scale').style.width = (km * s) / 111.2 + 'px';
     $('scale').innerHTML = '<span>' + km + ' km</span>';
-    $('zoomIn').disabled = zoom >= 9;
+    $('zoomIn').disabled = zoom >= maxZoom;
     $('zoomOut').disabled = zoom <= 0.5;
+    onView?.({
+      width, height, zoom,
+      project: (lon, lat) => [cx + x(lon) * s / 200, cy + y(lat) * s / 200],
+    });
   }
   function resize() {
     width = box.clientWidth;
@@ -282,7 +286,7 @@ function createMap({ show, tip, boundaries, roads, highlight }) {
   function scale(factor, px = 0, py = 0) {
     focus(null);
     const old = zoom;
-    zoom = limit(zoom * factor, 0.5, 9);
+    zoom = limit(zoom * factor, 0.5, maxZoom);
     dx = px + ((dx - px) * zoom) / old;
     dy = py + ((dy - py) * zoom) / old;
     draw();
@@ -382,14 +386,19 @@ function createMap({ show, tip, boundaries, roads, highlight }) {
   }
   function locate(id) {
     const [, lon, lat] = anchors.find(([n]) => String(3500 + n) === id);
-    zoom = limit((id.startsWith('357') ? 750 : 420) / base, 1.6, 8);
-    dx = (-x(lon) * base * zoom) / 200;
-    dy = (-y(-lat) * base * zoom) / 200;
-    draw();
+    centerOn(lon, -lat, limit((id.startsWith('357') ? 750 : 420) / base, 1.6, 8));
     focus(id);
+  }
+  function centerOn(lon, lat, level) {
+    focus(null);
+    zoom = limit(level, 0.5, maxZoom);
+    dx = (-x(lon) * base * zoom) / 200;
+    dy = (-y(lat) * base * zoom) / 200;
+    draw();
   }
   return {
     paint,
+    centerOn,
     locate,
     divide,
     focus,

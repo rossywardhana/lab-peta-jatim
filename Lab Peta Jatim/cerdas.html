@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c3336" />
+    <meta
+      name="description"
+      content="Bandingkan rasio siswa per guru, jelajahi lokasi sekolah dan simulasikan tambahan guru di 38 kabupaten dan kota Jawa Timur."
+    />
+    <title>Jatim Cerdas · Pemerataan Pendidikan</title>
+    <link rel="icon" href="assets/emblem.svg" />
+    <link rel="stylesheet" href="assets/dashboard.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sumber.css" />
+    <link rel="stylesheet" href="wilayah.css" />
+    <link rel="stylesheet" href="cerdas.css" />
+    <script defer src="assets/icons.js"></script>
+    <script defer src="assets/dashboard.js"></script>
+    <script defer src="assets/topo.min.js"></script>
+    <script defer src="data/coast.js"></script>
+    <script defer src="data/batas.js"></script>
+    <script defer src="data/cerdas.js"></script>
+    <script defer src="data/sekolah.js"></script>
+    <script defer src="sumber.js"></script>
+    <script defer src="indikator.js"></script>
+    <script defer src="map.js"></script>
+    <script defer src="school-layer.js"></script>
+    <script defer src="cerdas.js"></script>
+  </head>
+  <body data-topic="cerdas">
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="assets/emblem.svg" width="40" height="40" alt="" />Lab Peta <b>Jatim</b></a
+        >
+        <nav aria-label="Dashboard"></nav>
+        <div class="actions">
+          <button class="btn plain" data-guide aria-label="Panduan">
+            <i data-icon="book-open"></i><span>Panduan</span>
+          </button>
+          <button class="btn outlined" data-sources><i data-icon="database"></i>Sumber API</button>
+        </div>
+      </div>
+    </header>
+    <noscript>Aktifkan JavaScript untuk menjelajahi peta dan peringkat pendidikan.</noscript>
+    <main class="wrap">
+      <span id="arrows" hidden
+        >Gunakan tombol panah untuk berpindah wilayah dan Enter untuk memilihnya.</span
+      >
+      <section class="hero">
+        <div>
+          <h1>Pemerataan Pendidikan</h1>
+          <p id="byline">
+            Bandingkan rasio siswa per guru di 38 kabupaten dan kota, lalu uji dampak penambahan guru di
+            wilayah pilihan.
+          </p>
+        </div>
+        <div id="filters">
+          <span id="schoolBadge" class="btn" hidden>Semua jenjang</span>
+          <div class="years" id="grades" role="group" aria-label="Jenjang pendidikan">
+            <button data-grade="SMA" aria-pressed="false">SMA</button>
+            <button data-grade="SMK" aria-pressed="true">SMK</button>
+            <button data-grade="PK-PLK" aria-pressed="false">PK-PLK</button>
+          </div>
+          <label class="select-wrap"
+            ><i data-icon="school"></i>
+            <select id="status" aria-label="Status sekolah">
+              <option value="Semua">Semua status</option>
+              <option>Negeri</option>
+              <option>Swasta</option></select
+            ><i data-icon="chevron-down"></i>
+          </label>
+        </div>
+      </section>
+      <div class="statusbar">
+        <button class="attribution" data-sources>
+          <i data-icon="database"></i><span><b>Sumber API</b> · Dinas Pendidikan &amp; Satu Peta</span
+          ><i data-icon="arrow-up-right"></i>
+        </button>
+        <div class="minor-actions">
+          <span><i data-icon="calendar-days"></i><span id="period">Semester I 2026</span></span>
+          <button data-csv><i data-icon="download"></i>Unduh CSV</button>
+        </div>
+      </div>
+      <section id="metrics" aria-label="Ringkasan provinsi"></section>
+      <div class="workspace">
+        <section class="card map-card" id="mapPanel" aria-label="Peta pendidikan Jawa Timur">
+          <div class="cardhead">
+            <label class="select-wrap" id="indicatorWrap">
+              <i data-icon="map"></i
+              ><select id="indicator" aria-label="Indikator peta"></select
+              ><i data-icon="chevron-down"></i>
+            </label>
+            <div id="pointTitle" hidden><i data-icon="school"></i><span></span></div>
+            <div id="mode">
+              <div class="seg" role="group" aria-label="Tampilan peta">
+                <button id="numbers" aria-pressed="true"><i data-icon="map"></i>Indikator</button>
+                <button id="locations" aria-pressed="false">
+                  <i data-icon="map-pin"></i>Lokasi sekolah
+                </button>
+              </div>
+            </div>
+            <button
+              class="box-btn"
+              id="expandMap"
+              title="Perbesar tampilan peta"
+              aria-label="Perbesar tampilan peta"
+            >
+              <i data-icon="maximize"></i>
+            </button>
+          </div>
+          <div id="canvas">
+            <svg id="map" role="group" aria-label="Peta interaktif 38 wilayah Jawa Timur"></svg>
+            <div id="tags"><span class="tag" id="focusLabel"></span></div>
+            <div class="maptools">
+              <button id="zoomIn" aria-label="Perbesar" title="Perbesar">
+                <i data-icon="plus"></i>
+              </button>
+              <button id="zoomOut" aria-label="Perkecil" title="Perkecil">
+                <i data-icon="minus"></i>
+              </button>
+              <button id="homeMap" aria-label="Atur ulang peta" title="Atur ulang peta">
+                <i data-icon="locate"></i>
+              </button>
+            </div>
+            <div id="scale"></div>
+            <div id="mapTip" role="tooltip" hidden></div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div id="mapCaption">
+            <span id="mapNote"></span>
+            <button class="tiny" data-guide><i data-icon="circle-help"></i>Cara membaca</button>
+          </div>
+        </section>
+        <aside id="analysisPanel" class="card" aria-label="Rincian wilayah">
+          <div class="cardhead">
+            <label class="select-wrap">
+              <i data-icon="map-pin"></i>
+              <select id="district" aria-label="Pilih kabupaten atau kota"></select>
+              <i data-icon="chevron-down"></i>
+            </label>
+            <button
+              id="locate"
+              class="box-btn"
+              aria-label="Perbesar wilayah ini"
+              title="Perbesar wilayah ini"
+            >
+              <i data-icon="crosshair"></i>
+            </button>
+          </div>
+          <div id="metricsDetail">
+            <div id="report" aria-live="polite"></div>
+            <section id="trial" aria-labelledby="trialTitle">
+              <h2 id="trialTitle"><i data-icon="sliders-horizontal"></i>Simulasi penambahan guru</h2>
+              <div class="sliderTitle">
+                <label for="extra">Tambahan guru</label><output for="extra" id="extraValue"></output>
+              </div>
+              <input type="range" min="0" max="500" step="1" value="50" id="extra" />
+              <div class="ends"><span>0</span><span id="maxTeachers"></span></div>
+              <div id="result" aria-live="polite"></div>
+              <button class="tiny" id="reset" type="button">
+                <i data-icon="rotate-ccw"></i>Atur ulang
+              </button>
+            </section>
+          </div>
+          <div id="directory" hidden>
+            <label class="searchbox"
+              ><i data-icon="search"></i
+              ><input
+                type="search"
+                id="schoolSearch"
+                aria-label="Cari sekolah, kecamatan atau NPSN"
+                placeholder="Sekolah, kecamatan, atau NPSN"
+            /></label>
+            <div id="schoolMeta">
+              <span id="schoolCount" role="status"></span
+              ><button class="tiny" id="clearSchools">Atur ulang</button>
+            </div>
+            <div id="schoolResult" aria-live="polite"></div>
+            <div id="paging">
+              <button class="box-btn" id="back" aria-label="Halaman sebelumnya">
+                <i data-icon="chevron-left"></i></button
+              ><span id="page"></span
+              ><button class="box-btn" id="next" aria-label="Halaman berikutnya">
+                <i data-icon="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          <a id="districtMap" class="tiny" href="maps.html?indikator=perTeacher"
+            >Lihat di Google Maps <i data-icon="arrow-right"></i
+          ></a>
+        </aside>
+      </div>
+      <section class="card tablecard" aria-labelledby="tableTitle">
+        <div class="cardhead">
+          <h2 id="tableTitle"><i data-icon="list-ordered"></i>Peringkat wilayah</h2>
+          <label class="searchbox"
+            ><i data-icon="search"></i
+            ><input
+              type="search"
+              id="search"
+              placeholder="Cari nama atau kode wilayah"
+              aria-label="Cari nama atau kode wilayah"
+          /></label>
+          <button id="order" class="btn csv"></button>
+        </div>
+        <div id="tableNote">
+          <span id="rankingNote"></span>
+          <button class="tiny" data-csv><i data-icon="download"></i>CSV</button>
+        </div>
+        <div class="scroll">
+          <table id="table">
+            <thead>
+              <tr>
+                <th scope="col">Kabupaten/kota</th>
+                <th scope="col" id="rankMetric"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="count"><span id="total"></span><button id="more">Tampilkan semua</button></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Lab Peta Jatim &nbsp;·&nbsp; Open Data &amp; Satu Peta Jawa Timur</span>
+      <button data-sources id="sourceTime"></button>
+    </footer>
+    <dialog id="pop" aria-labelledby="popTitle">
+      <div class="topline">
+        <h2 id="popTitle"><i data-icon="book-open"></i>Panduan Jatim Cerdas</h2>
+        <button class="box-btn" id="close" aria-label="Tutup"><i data-icon="x"></i></button>
+      </div>
+      <div class="popbody">
+        <h3>Berapa siswa untuk setiap guru?</h3>
+        <p>
+          Pilih <b>SMK</b> dan <b>Semua status</b>. Klik Kab. Sidoarjo lalu Kab. Sumenep. Bandingkan
+          dengan rasio Jawa Timur. Klik wilayah atau gunakan tombol panah dan Enter di peta. Ikon bidik
+          memperbesar wilayah pilihan.
+        </p>
+        <p class="formula">
+          Siswa per guru = jumlah siswa ÷ jumlah guru. Rasio Jawa Timur menggunakan total siswa dan guru
+          dari 38 wilayah.
+        </p>
+        <p>
+          Warna lebih pekat menandakan nilai lebih tinggi untuk indikator aktif. Arsiran menandakan rasio
+          yang tak dapat dihitung karena pembaginya nol. PK-PLK mencakup Pendidikan Khusus dan Pendidikan
+          Layanan Khusus.
+        </p>
+        <h3>Bagaimana jika guru bertambah?</h3>
+        <p>
+          Geser pengatur tambahan guru. Simulasi menghitung ulang rasio di wilayah yang dipilih dengan
+          jumlah siswa tetap. Peta, peringkat dan CSV mempertahankan angka sumber. Rasio saja belum
+          menunjukkan ukuran kelas, kebutuhan guru per mata pelajaran, atau mutu pembelajaran.
+        </p>
+        <h3>Di mana lokasi sekolah?</h3>
+        <p>
+          Pilih <b>Lokasi sekolah</b> lalu klik angka di peta untuk melihat kelompok sekolah. Cari
+          sekolah dengan nama, NPSN, atau kecamatan. Pilih nama sekolah untuk memperbesar titiknya.
+        </p>
+        <p class="note">
+          <i data-icon="info"></i>Data semester I 2026 memuat 4.079 lembaga untuk semua jenjang dan
+          status. Lapisan lokasi memuat 4.000 NPSN tanpa kolom jenjang atau tahun. Hanya filter status
+          dan wilayah yang berlaku untuk lokasi. Beberapa sekolah memiliki koordinat yang sama.
+        </p>
+        <p>
+          Di <b>Sumber API</b>, gunakan <b>Ambil dari API</b> untuk memeriksa dan memperbarui data sesi
+          ini. Unduh CSV mengikuti jenjang, status dan pencarian di tabel.
+        </p>
+        <button class="btn primary" data-sources><i data-icon="database"></i>Lihat sumber API</button>
+      </div>
+    </dialog>
+  </body>
+</html>

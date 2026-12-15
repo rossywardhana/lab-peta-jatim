@@ -13,6 +13,7 @@
     ['hijau', 'Jatim Hijau', 'leaf', lab + 'index.html', '#hijau'],
     ['siaga', 'Jatim Siaga', 'route', lab + 'index.html', '#siaga'],
     ['sehat', 'Jatim Sehat', 'hospital', lab + 'sehat.html'],
+    ['cerdas', 'Jatim Cerdas', 'graduation-cap', lab + 'cerdas.html'],
     ['maps', 'Google Maps', 'map-pinned', lab + 'maps.html'],
   ];
   const links = {};
@@ -36,6 +37,12 @@
     for (const [key, name, , path, hash = ''] of pages) {
       const a = links[key];
       const params = new URLSearchParams(key === 'maps' ? mapOptions : {});
+      if (topic === 'maps' && key === 'cerdas' && mapOptions.tema === 'cerdas') {
+        for (const field of ['indikator', 'jenjang', 'status', 'titik']) {
+          const value = mapOptions[field];
+          if (value != null && value !== '') params.set(field, value);
+        }
+      }
       if (region) params.set('wilayah', region);
       a.href = path + (params.size ? '?' + params : '') + hash;
       if (key === topic) a.setAttribute('aria-current', 'page');

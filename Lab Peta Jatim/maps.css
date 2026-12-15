@@ -249,6 +249,95 @@ body {
 #indicator {
   flex: 1;
 }
+#schoolFilters {
+  margin-top: -6px;
+}
+#schoolFilters select {
+  flex: 1;
+}
+#schoolNote {
+  margin: 5px 0 0 25px;
+  font-size: 11.5px;
+  color: #516a70;
+  line-height: 1.5;
+}
+#pointKey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 0 25px;
+  font-size: 11px;
+  color: #3b555d;
+  font-weight: 600;
+}
+#pointKey span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: #174958;
+}
+#pointKey span:first-child::before {
+  background: #087c62;
+}
+#pointKey span:nth-child(2)::before {
+  background: #a4570e;
+}
+.school-overlay {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.school-overlay .school-marker {
+  pointer-events: all;
+}
+#schoolFind {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7fafb;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+}
+#schoolDetails #schoolList {
+  padding: 0;
+  list-style: none;
+}
+#schoolList li {
+  border-top: 1px solid var(--line);
+  margin: 14px 0 0;
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+#schoolList b,
+#schoolList small,
+#schoolList span {
+  display: block;
+}
+#schoolList b {
+  color: var(--ink);
+}
+#schoolList small {
+  color: #526f74;
+  font-size: 12px;
+  font-weight: 640;
+}
+#schoolList a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 4px;
+  color: var(--accent);
+  gap: 6px;
+  font-weight: 700;
+}
+#schoolEmpty {
+  margin-top: 12px;
+}
 #period {
   display: flex;
   align-items: center;

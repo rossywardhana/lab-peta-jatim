@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0c3336" />
     <meta
       name="description"
-      content="Jelajahi pasar kerja, lingkungan, kondisi jalan, dan sebaran puskesmas di 38 kabupaten dan kota lewat peta interaktif Open Data dan Satu Peta Jawa Timur."
+      content="Jelajahi pasar kerja, lingkungan, kondisi jalan, puskesmas, dan pendidikan di 38 kabupaten dan kota lewat peta interaktif Open Data dan Satu Peta Jawa Timur."
     />
     <title>Jawa Timur dalam Peta · Lab Peta Jatim</title>
     <link rel="icon" href="beranda/logo.svg" />
@@ -21,6 +21,7 @@
     <script defer src="Lab%20Peta%20Jatim/data/hijau.js"></script>
     <script defer src="Lab%20Peta%20Jatim/data/siaga.js"></script>
     <script defer src="Lab%20Peta%20Jatim/data/sehat.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/cerdas.js"></script>
     <script defer src="Lab%20Peta%20Jatim/data/jalan.js"></script>
     <script defer src="Lab%20Peta%20Jatim/indikator.js"></script>
     <script defer src="Lab%20Peta%20Jatim/sumber.js"></script>
@@ -47,7 +48,7 @@
       <section class="hero" aria-labelledby="title">
         <div>
           <h1 id="title">Jawa Timur dalam Peta</h1>
-          <p>Bandingkan data pasar kerja, lingkungan, jalan, dan puskesmas di 38 kabupaten dan kota.</p>
+          <p>Bandingkan data pasar kerja, lingkungan, jalan, kesehatan, dan pendidikan di 38 kabupaten dan kota.</p>
         </div>
         <a href="#dashboard" class="btn explore"
           >Jelajahi dashboard <i data-icon="arrow-down" data-size="17"></i
@@ -60,7 +61,7 @@
           <i data-icon="arrow-up-right" data-size="15"></i>
         </button>
         <span class="snapshot"
-          ><i data-icon="calendar-days" data-size="15"></i>Salinan data · 14 Des 2026</span
+          ><i data-icon="calendar-days" data-size="15"></i>Salinan data · 14–15 Des 2026</span
         >
       </div>
       <section id="metrics" aria-label="Ringkasan koleksi">
@@ -79,7 +80,7 @@
           </div>
           <div>
             <div class="kpi-title">Koleksi peta</div>
-            <div class="kpi-value"><span id="totalThemes">4</span><small>dashboard</small></div>
+            <div class="kpi-value"><span id="totalThemes">5</span><small>dashboard</small></div>
           </div>
         </article>
         <article>
@@ -88,14 +89,14 @@
           </div>
           <div>
             <div class="kpi-title">Open Data Jatim</div>
-            <div class="kpi-value"><span id="totalTables">7</span><small>tabel</small></div>
+            <div class="kpi-value"><span id="totalTables">10</span><small>tabel</small></div>
           </div>
         </article>
         <article>
           <div class="metricicon" style="--tint: #7755bd"><i data-icon="layers" data-size="24"></i></div>
           <div>
             <div class="kpi-title">Satu Peta Jatim</div>
-            <div class="kpi-value"><span id="totalLayers">2</span><small>lapisan</small></div>
+            <div class="kpi-value"><span id="totalLayers">3</span><small>lapisan</small></div>
           </div>
         </article>
       </section>
@@ -122,7 +123,7 @@
               <p>Bandingkan jumlah pencari kerja, lowongan, dan penempatan tenaga kerja.</p>
               <div class="reading" hidden></div>
               <div class="card-foot">
-                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span>Buka <b>dashboard</b> <i data-icon="arrow-right" data-size="16"></i></span>
                 <span><i data-icon="calendar-days" data-size="15"></i>2025</span>
               </div>
             </div>
@@ -142,7 +143,7 @@
               <p>Telusuri perubahan pengelolaan sampah dan kualitas air dari tahun ke tahun.</p>
               <div class="reading" hidden></div>
               <div class="card-foot">
-                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span>Buka <b>dashboard</b> <i data-icon="arrow-right" data-size="16"></i></span>
                 <span><i data-icon="calendar-days" data-size="15"></i>2023–2025</span>
               </div>
             </div>
@@ -165,7 +166,7 @@
               <p>Simulasikan prioritas perbaikan jalan berdasarkan kerusakan dan risiko bencana.</p>
               <div class="reading" hidden></div>
               <div class="card-foot">
-                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span>Buka <b>dashboard</b> <i data-icon="arrow-right" data-size="16"></i></span>
                 <span><i data-icon="calendar-days" data-size="15"></i>2024–2025</span>
               </div>
             </div>
@@ -185,8 +186,28 @@
               <p>Bandingkan jumlah puskesmas per 100.000 penduduk antarwilayah.</p>
               <div class="reading" hidden></div>
               <div class="card-foot">
-                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span>Buka <b>dashboard</b> <i data-icon="arrow-right" data-size="16"></i></span>
                 <span><i data-icon="calendar-days" data-size="15"></i>2025</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="card cerdas"
+            href="Lab%20Peta%20Jatim/cerdas.html"
+            data-visit="cerdas"
+            data-key="perTeacher"
+          >
+            <div class="preview">
+              <canvas role="img" aria-label="Jumlah siswa SMK per guru pada semester I 2026"></canvas>
+              <span class="topic"><i data-icon="graduation-cap" data-size="16"></i>Pendidikan</span>
+            </div>
+            <div class="content">
+              <h3>Jatim Cerdas</h3>
+              <p>Bandingkan jumlah siswa SMK per guru di sekolah negeri dan swasta.</p>
+              <div class="reading" hidden></div>
+              <div class="card-foot">
+                <span>Buka <b>dashboard</b> <i data-icon="arrow-right" data-size="16"></i></span>
+                <span><i data-icon="calendar-days" data-size="15"></i>Sem. I 2026</span>
               </div>
             </div>
           </a>
@@ -212,7 +233,7 @@
       <div class="src-top">
         <div>
           <h2 id="source-title">Sumber data &amp; API</h2>
-          <p>Open Data Jatim dan Satu Peta Jatim · Salinan 14 Desember 2026</p>
+          <p>Open Data Jatim dan Satu Peta Jatim · Salinan 14–15 Desember 2026</p>
         </div>
         <button class="src-close" aria-label="Tutup" autofocus><i data-icon="x"></i></button>
       </div>
@@ -233,7 +254,7 @@
       <div class="src-top">
         <div>
           <h2 id="guide-title">Panduan menjelajah</h2>
-          <p>Empat dashboard · 29 kabupaten dan 9 kota</p>
+          <p>Lima dashboard · 29 kabupaten dan 9 kota</p>
         </div>
         <button class="src-close" aria-label="Tutup" autofocus><i data-icon="x"></i></button>
       </div>
@@ -247,7 +268,7 @@
         />
         <h3>Pilih wilayah</h3>
         <p>
-          Gunakan menu <b>Semua wilayah</b> untuk menyorot satu kabupaten atau kota. Keempat kartu
+          Gunakan menu <b>Semua wilayah</b> untuk menyorot satu kabupaten atau kota. Kelima kartu
           menampilkan nilai untuk daerah yang sama. Buka kartu atau gunakan menu di atas untuk membaca
           rinciannya.
         </p>
@@ -290,10 +311,18 @@
               belum memperhitungkan jarak tempuh atau kapasitas pelayanan.</span
             >
           </li>
+          <li class="cerdas">
+            <i data-icon="graduation-cap"></i
+            ><span
+              ><b>Jatim Cerdas</b> menampilkan jumlah siswa SMK per guru pada semester I 2026.
+              Pratinjau menggabungkan sekolah negeri dan swasta. Rasio ini tidak menunjukkan ukuran
+              setiap kelas.</span
+            >
+          </li>
         </ul>
         <h3>Peta lokal dan Google Maps</h3>
         <p>
-          Keempat dashboard memakai salinan data lokal dan bisa dibuka tanpa internet. Untuk mengubah
+          Kelima dashboard memakai salinan data lokal dan bisa dibuka tanpa internet. Untuk mengubah
           peta dasar, buka <a href="Lab%20Peta%20Jatim/maps.html" data-visit="maps">Google Maps</a> dan
           aktifkan kunci Maps JavaScript API saat terhubung ke internet.
         </p>

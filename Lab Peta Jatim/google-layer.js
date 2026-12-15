@@ -1,4 +1,4 @@
-// Peta dasar Google Maps dengan lapisan wilayah dan jalan dari Satu Peta.
+// Peta dasar Google Maps dengan lapisan wilayah, jalan dan lokasi sekolah dari Satu Peta.
 // Kunci browser diberikan saat diminta. Aplikasi tidak menyimpannya ke berkas atau penyimpanan browser.
 (() => {
   'use strict';
@@ -142,6 +142,61 @@
     return { regions, home, geo: { type: 'FeatureCollection', features }, roads };
   }
 
+  // Gunakan proyeksi Google dan kelompokkan lokasi dengan cara yang sama seperti di peta lokal.
+  function schoolOverlay(maps, map, host, options) {
+    class Schools extends maps.OverlayView {
+      onAdd() {
+        this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        this.svg.setAttribute('class', 'school-overlay');
+        this.svg.setAttribute('role', 'group');
+        this.svg.setAttribute('aria-label', 'Lokasi sekolah dari Satu Peta');
+        this.getPanes().overlayMouseTarget.append(this.svg);
+        this.layer = createSchoolLayer({ ...options, svg: this.svg });
+        this.layer.set(this.points);
+      }
+      setPoints(points) {
+        if (this.points === points) return;
+        this.points = points;
+        if (this.layer) this.layer.set(points);
+        else this.setMap(map);
+      }
+      draw() {
+        if (this.frame) return;
+        this.frame = requestAnimationFrame(() => {
+          this.frame = null;
+          const projection = this.getProjection();
+          const width = host.clientWidth,
+            height = host.clientHeight;
+          if (!projection || !this.svg || !width || !height) return;
+          // Panel Google bergeser saat peta digeser. Ikuti titik kiri atas wadah.
+          const origin = projection.fromContainerPixelToLatLng(new maps.Point(0, 0));
+          const offset = origin && projection.fromLatLngToDivPixel(origin);
+          if (!offset) return;
+          this.svg.style.left = offset.x + 'px';
+          this.svg.style.top = offset.y + 'px';
+          this.svg.setAttribute('width', width);
+          this.svg.setAttribute('height', height);
+          this.layer.draw({
+            width,
+            height,
+            project(lon, lat) {
+              const p = projection.fromLatLngToContainerPixel(new maps.LatLng(lat, lon));
+              return p && [p.x, p.y];
+            },
+          });
+        });
+      }
+      onRemove() {
+        cancelAnimationFrame(this.frame);
+        this.frame = null;
+        this.layer?.destroy();
+        this.svg?.remove();
+        this.layer = this.svg = null;
+      }
+    }
+    return new Schools();
+  }
+
   window.loadGoogleLayer = async function ({
     container,
     key,
@@ -149,6 +204,7 @@
     roads,
     select,
     hover,
+    schoolOptions,
     onError,
   } = {}) {
     if (!(container instanceof HTMLElement)) throw new Error('Wadah peta tidak ditemukan.');
@@ -164,6 +220,7 @@
     host.style.cssText = 'width:100%;height:100%;';
     container.append(host);
     let map,
+      schools,
       current,
       hovered = null,
       destroyed = false;
@@ -193,6 +250,8 @@
       if (destroyed) return;
       destroyed = true;
       active.delete(fail);
+      schools?.setMap(null);
+      schools = null;
       detach(current);
       current = null;
       if (map) maps.event?.clearInstanceListeners(map);
@@ -252,6 +311,13 @@
       if (!['roadmap', 'hybrid', 'terrain'].includes(style.type)) style.type = 'roadmap';
       if (style.type !== previousType) map.setMapTypeId(style.type);
       paintLayers(current);
+      if (schoolOptions && style.points?.length) {
+        schools ??= schoolOverlay(maps, map, host, schoolOptions);
+        schools.setPoints(style.points);
+      } else if (schools) {
+        schools.setMap(null);
+        schools = null;
+      }
       if (!style.showAreas) preview(null);
     }
 

@@ -9,10 +9,12 @@
     hijau: 'DLH',
     siaga: 'Bina Marga, BPBD & Kependudukan',
     sehat: 'Dinkes & Kependudukan',
+    cerdas: 'Dinas Pendidikan',
     kerja: 'Disnakertrans',
   };
   const topicMap = {
     ...Object.fromEntries(Object.keys(health).map((key) => [key, 'sehat'])),
+    ...Object.fromEntries(Object.keys(cerdas.metrics()).map((key) => [key, 'cerdas'])),
     shown: 'hijau',
     water: 'hijau',
     damaged: 'siaga',
@@ -26,7 +28,10 @@
   const series = {};
   for (const topic of Object.keys(names)) {
     const api = window[topic];
-    series[topic] = { rows: attachNames(api.build(api.raw), batas.local) };
+    series[topic] =
+      topic === 'cerdas'
+        ? { raw: api.raw, points: sekolah.local }
+        : { rows: attachNames(api.build(api.raw), batas.local) };
   }
   let borders = batas.local,
     routes = window.roads;
@@ -67,16 +72,24 @@
     per100k: ['clinics', 'population', 100000],
     perArea: ['clinics', 'area', 1000],
     perClinic: ['population', 'clinics', 1],
+    perTeacher: ['students', 'teachers', 1],
+    perSchool: ['students', 'schools', 1],
   };
   $$('[data-icon]').forEach((n) => (n.outerHTML = icon(n.dataset.icon, n.closest('h2') ? 21 : 18)));
   const initial = params.get('indikator');
   $('indicator').value = Object.hasOwn(topicMap, initial) ? initial : 'shown';
   if (['2023', '2024', '2025'].includes(params.get('tahun'))) $('year').value = params.get('tahun');
   if (['M', 'F'].includes(params.get('gender'))) $('gender').value = params.get('gender');
+  if (['SMK', 'SMA', 'PK-PLK'].includes(params.get('jenjang'))) $('grade').value = params.get('jenjang');
+  if (['Negeri', 'Swasta'].includes(params.get('status'))) $('status').value = params.get('status');
+  $('points').checked = params.get('titik') === '1';
   const codes = params.getAll('wilayah');
   const code = codes.length === 1 ? codes[0].replace('.', '') : null;
   let selected = byID.has(code) ? code : null;
   let localMap,
+    localSchools,
+    localPoints,
+    schoolPoints = [],
     topic = params.get('tema'),
     metric,
     rows,
@@ -99,6 +112,8 @@
     pop = $('pop');
   const showRoads = () => $('lines').checked;
   const showAreas = () => $('areas').checked;
+  const showPoints = () => topic === 'cerdas' && $('points').checked;
+  const schoolOptions = { onPick: showSchools, label: (id) => byID.get(id)?.name || '' };
   const opacity = () => Number($('opacity').value) / 100;
   const province = () => (selected ? byID.get(selected).name : 'Jawa Timur');
   const nameSearch = () =>
@@ -110,11 +125,18 @@
   const rank = (v) => 1 + rows.filter((r) => val(r) != null && val(r) > v).length;
   function period() {
     if (topic === 'hijau') return $('year').value;
+    if (topic === 'cerdas') return 'Sem. I 2026';
     if (topic === 'sehat') return metric.key === 'population' ? 'Sem. II 2025' : '2025';
     if (topic === 'siaga') return metric.key === 'risk' ? '2024' : 'Sem. II 2025';
     return '2025 · ' + $('gender').selectedOptions[0].textContent;
   }
   function loadRows() {
+    if (topic === 'cerdas') {
+      const { raw, points } = series.cerdas;
+      const status = $('status').value;
+      schoolPoints = status === 'Semua' ? points : points.filter((s) => s.status === status);
+      return attachNames(cerdas.build(raw, $('grade').value, status), borders);
+    }
     const data = series[topic].rows;
     if (topic === 'hijau')
       return data.filter((r) => r.year === +$('year').value).map((r) => ({ ...r, shown: r.waste }));
@@ -133,12 +155,71 @@
       };
     });
   }
+  function syncSchoolLink() {
+    $('pointKey').hidden = !showPoints();
+    $('pointKey').firstElementChild.hidden = $('status').value === 'Swasta';
+    $('pointKey').children[1].hidden = $('status').value === 'Negeri';
+    dashboardNav.setMap({
+      tema: 'cerdas',
+      indikator: metric.key,
+      jenjang: $('grade').value,
+      status: $('status').value,
+      titik: showPoints() ? '1' : '0',
+    });
+  }
+  function showSchools(items) {
+    if (!showPoints() || !items.length) return;
+    $('how').hidden = true;
+    $('schoolDetails').hidden = false;
+    $('popTitle').textContent =
+      items.length === 1 ? 'Lokasi sekolah' : fmt(items.length, 0) + ' lokasi sekolah';
+    const list = $('schoolList');
+    const search = $('schoolFind');
+    search.hidden = items.length < 6;
+    search.value = '';
+    $('schoolEmpty').hidden = true;
+    const cards = [...items]
+      .sort((a, b) => a.name.localeCompare(b.name, 'id'))
+      .map((item) => {
+        const li = document.createElement('li');
+        const name = document.createElement('b');
+        name.textContent = item.name;
+        const info = document.createElement('small');
+        info.textContent = 'NPSN ' + item.npsn + ' · ' + item.status;
+        const location = document.createElement('span');
+        location.textContent = 'Kec. ' + item.district + ' · ' + schoolOptions.label(item.id);
+        const link = document.createElement('a');
+        link.href =
+          'https://www.google.com/maps/search/?' +
+          new URLSearchParams({ api: '1', query: item.lat + ',' + item.lon });
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Buka lokasi';
+        link.setAttribute('aria-label', 'Buka lokasi ' + item.name + ' di Google Maps');
+        link.insertAdjacentHTML('beforeend', icon('external-link', 14));
+        li.append(name, info, location, link);
+        return li;
+      });
+    list.replaceChildren(...cards);
+    search.oninput = () => {
+      const term = search.value.trim().toLowerCase();
+      for (const card of cards) card.hidden = !card.textContent.toLowerCase().includes(term);
+      $('schoolEmpty').hidden = cards.some((card) => !card.hidden);
+    };
+    pop.showModal();
+    pop.scrollTop = 0;
+  }
   function rebuild() {
+    localSchools?.destroy();
     localMap?.destroy();
+    localSchools = createSchoolLayer(schoolOptions);
+    localPoints = null;
     localMap = createMap({
       boundaries: borders,
       roads: routes,
       show: choose,
+      onView: localSchools.draw,
+      maxZoom: 64,
       tip: (r) => '<strong>' + r.name + '</strong>' + metric.label + ' · ' + metric.format(val(r)),
       highlight: (id) => {
         $$('.tile.linked').forEach((t) => t.classList.remove('linked'));
@@ -186,6 +267,12 @@
   }
   function updateLayers() {
     const visible = showAreas();
+    const points = showPoints() ? schoolPoints : null;
+    const preview = mode === 'local' ? points : null;
+    if (localPoints !== preview) {
+      localSchools.set(preview || []);
+      localPoints = preview;
+    }
     $('opacity').disabled = !visible;
     $('percent').textContent = $('opacity').value + '%';
     $('kml').disabled = !visible && !showRoads();
@@ -203,13 +290,15 @@
         selected,
         showAreas: visible,
         showRoads: showRoads(),
+        points,
         opacity: opacity(),
         type: mode,
       });
     }
   }
   function refresh() {
-    metric = indicators[$('indicator').value];
+    const key = $('indicator').value;
+    metric = topicMap[key] === 'cerdas' ? cerdas.metrics($('grade').value)[key] : indicators[key];
     // Penduduk semester II 2025 dipakai oleh Jatim Siaga dan Jatim Sehat.
     topic = metric.key === 'population' && topic === 'sehat' ? 'sehat' : topicMap[metric.key];
     rows = loadRows();
@@ -221,13 +310,24 @@
     );
     $('year').hidden = topic !== 'hijau';
     $('gender').hidden = topic !== 'kerja';
-    $('period').hidden = topic !== 'siaga' && topic !== 'sehat';
+    $('period').hidden = !['siaga', 'sehat', 'cerdas'].includes(topic);
     $('period').textContent = period();
+    $('schoolFilters').hidden = $('schoolOption').hidden = topic !== 'cerdas';
+    if (topic === 'cerdas') {
+      $('pointCount').textContent = fmt(schoolPoints.length, 0) + ' titik';
+      $('schoolNote').textContent =
+        'Tabel semester I 2026 mencakup ' +
+        fmt(sum(series.cerdas.raw.schools.map((r) => r.jumlah)), 0) +
+        ' lembaga lintas jenjang. Titik WFS hanya mengikuti status karena jenjang dan tahun tidak tersedia. KML tidak menyertakan titik.';
+      syncSchoolLink();
+    } else dashboardNav.setMap({});
     $('lines').checked = roadChoice ?? topic === 'siaga';
     $('roadCount').textContent = routes.features.length;
     $('credits').innerHTML = '<b>Sumber</b> · ' + names[topic] + ' &amp; Satu Peta';
     $('sourceTime').innerHTML =
-      (series[topic].updated ? 'API · ' + series[topic].updated : 'Salinan lokal · 14 Des 2026') +
+      (series[topic].updated
+        ? 'API · ' + series[topic].updated
+        : 'Salinan lokal · ' + (topic === 'cerdas' ? '15' : '14') + ' Des 2026') +
       ' ' +
       icon('arrow-up-right', 15);
     const breaks = metric.cuts.map((value) => value.toLocaleString('id-ID'));
@@ -273,6 +373,8 @@
         'Kerusakan mencakup rusak ringan dan berat pada semester II 2025. Garis jalan hanya menunjukkan jaringan. IRB menggunakan data 2024 yang mencakup 38 kode unik.',
       sehat:
         'Data puskesmas tahun 2025 dan penduduk semester II 2025. Rasio menunjukkan ketersediaan fasilitas per wilayah. Jarak tempuh, kapasitas, dan mutu layanan belum diukur.',
+      cerdas:
+        'Perbandingan memakai tabel Dinas Pendidikan semester I 2026 sesuai jenjang dan status pilihan. Rasio siswa per guru tidak menunjukkan ukuran kelas. Titik Satu Peta hanya menunjukkan lokasi dan tidak digunakan untuk menghitung rasio.',
       kerja:
         'Catatan terdaftar tahun 2025. Rasio membandingkan jumlah lowongan dengan pencari kerja. Penempatan dicatat terpisah.',
     };
@@ -305,7 +407,9 @@
           : 'Total ' + numbers.length + ' wilayah';
     const hint = row
       ? n == null
-        ? 'Tidak ada angka pada sumber untuk periode ini.'
+        ? topic === 'cerdas'
+          ? 'Rasio kosong karena jumlah guru atau lembaga nol.'
+          : 'Tidak ada angka pada sumber untuk periode ini.'
         : (avg ? 'Rerata wilayah' : ratio ? 'Rasio provinsi' : 'Total Jawa Timur') +
           ' · ' +
           metric.format(provincial)
@@ -419,6 +523,7 @@
     $('setup').hidden = !navigator.onLine;
     $('privacy').hidden = !navigator.onLine;
     if (local) {
+      overlay?.paint({ points: null });
       localMap.resize();
       if (selected) localMap.locate(selected);
       else localMap.home();
@@ -484,6 +589,7 @@
         roads: routes,
         select: (id) => choose(id, false),
         hover,
+        schoolOptions,
         onError: fallback,
       });
       overlay = controller;
@@ -503,10 +609,13 @@
     const target = topic;
     showSources(target, (payload) => {
       const reduced = window.mapBoundariesForDisplay(payload.boundaries);
-      const updated = attachNames(payload.rows, reduced);
+      const updated =
+        target === 'cerdas'
+          ? { raw: payload.raw, points: payload.points }
+          : { rows: attachNames(payload.rows, reduced) };
       const network = payload.roads || routes;
       overlay?.updateData(reduced, network);
-      series[target] = { rows: updated, updated: payload.updated };
+      series[target] = { ...updated, updated: payload.updated };
       borders = reduced;
 
       routes = network;
@@ -517,13 +626,17 @@
   }
   function exportKml() {
     try {
+      const caption =
+        topic === 'cerdas'
+          ? 'Semester I 2026 · ' + $('grade').value + ' · ' + $('status').selectedOptions[0].textContent
+          : period();
       const xml = window.createJatimKML({
         boundaries: borders,
         roads: routes,
         rows,
         metric,
         palette,
-        period: period(),
+        period: caption,
         showRoads: showRoads(),
         showAreas: showAreas(),
         opacity: opacity(),
@@ -533,12 +646,14 @@
       );
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'jatim-' + metric.key + '-' + period().replace(/[^a-z0-9]+/gi, '-') + '.kml';
+      a.download = 'jatim-' + metric.key + '-' + caption.replace(/[^a-z0-9]+/gi, '-') + '.kml';
       document.body.append(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 3000);
-      notice('KML lapisan aktif telah disiapkan untuk diimpor ke Google My Maps.');
+      notice(
+        'KML siap diimpor ke Google My Maps.' + (showPoints() ? ' Titik sekolah tidak disertakan.' : ''),
+      );
     } catch (e) {
       notice(e.message || 'KML tidak dapat dibuat.');
     }
@@ -612,9 +727,12 @@
     }, 140);
   $('province').onclick = () => choose(null);
   $('guide').onclick = $('keyHelp').onclick = () => {
+    $('how').hidden = false;
+    $('schoolDetails').hidden = true;
     $('popTitle').textContent = 'Panduan peta dasar';
     $('fileHint').hidden = location.protocol !== 'file:';
     pop.showModal();
+    pop.scrollTop = 0;
   };
   $('close').onclick = () => pop.close();
   $('setup').onsubmit = (e) => {
@@ -626,7 +744,11 @@
   $('kml').onclick = exportKml;
   $$('[data-sources]').forEach((b) => (b.onclick = sources));
   $$('[data-type]').forEach((b) => (b.onclick = () => changeMode(b.dataset.type)));
-  $('indicator').onchange = $('year').onchange = $('gender').onchange = refresh;
+  for (const id of ['indicator', 'year', 'gender', 'grade', 'status']) $(id).onchange = refresh;
+  $('points').onchange = () => {
+    syncSchoolLink();
+    updateLayers();
+  };
   $('lines').onchange = () => {
     roadChoice = showRoads();
     updateLayers();
@@ -652,7 +774,7 @@
   }
   $('big').onclick = () => expand(!expanded);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && expanded) expand(false);
+    if (e.key === 'Escape' && expanded && !pop.open) expand(false);
   });
   window.addEventListener('offline', () => {
     mode = 'local';
