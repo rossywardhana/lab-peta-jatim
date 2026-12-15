@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c3336" />
+    <title>Google Maps · Lab Peta Jatim</title>
+    <link rel="icon" href="assets/emblem.svg" />
+    <link rel="stylesheet" href="assets/dashboard.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sumber.css" />
+    <link rel="stylesheet" href="maps.css" />
+    <script defer src="assets/icons.js"></script>
+    <script defer src="assets/dashboard.js"></script>
+    <script defer src="assets/topo.min.js"></script>
+    <script defer src="data/coast.js"></script>
+    <script defer src="data/batas.js"></script>
+    <script defer src="data/jalan.js"></script>
+    <script defer src="data/hijau.js"></script>
+    <script defer src="data/siaga.js"></script>
+    <script defer src="data/sehat.js"></script>
+    <script defer src="data/kerja.js"></script>
+    <script defer src="sumber.js"></script>
+    <script defer src="model.js"></script>
+    <script defer src="indikator.js"></script>
+    <script defer src="map.js"></script>
+    <script defer src="google-layer.js"></script>
+    <script defer src="kml.js"></script>
+    <script defer src="maps.js"></script>
+  </head>
+  <body data-topic="maps">
+    <header class="top">
+      <div class="bar wrap">
+        <a class="brand" href="index.html"
+          ><img alt="" src="assets/emblem.svg" width="40" height="40" />Lab Peta <b>Jatim</b></a
+        >
+        <nav aria-label="Dashboard"></nav>
+        <div class="actions">
+          <button class="btn plain" id="guide" aria-label="Panduan">
+            <i data-icon="book-open"></i><span>Panduan</span>
+          </button>
+          <button class="btn outlined" data-sources><i data-icon="database"></i>Sumber API</button>
+        </div>
+      </div>
+    </header>
+    <noscript>Aktifkan JavaScript untuk menggunakan peta dan data wilayah.</noscript>
+    <main class="wrap">
+      <div class="explore-title">
+        <div>
+          <h1>Jelajah Jawa Timur</h1>
+          <p id="mapIntro">
+            Lihat indikator 38 kabupaten dan kota di atas peta jalan, satelit, atau medan.
+          </p>
+        </div>
+        <div class="finder">
+          <div class="lookup">
+            <i data-icon="search"></i>
+            <input
+              id="lookup"
+              type="search"
+              role="combobox"
+              aria-controls="choices"
+              aria-expanded="false"
+              aria-autocomplete="list"
+              aria-label="Cari kabupaten, kota, atau kode wilayah"
+              placeholder="Cari wilayah atau kode"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div id="choices" role="listbox" aria-label="Wilayah" hidden></div>
+          </div>
+          <button
+            id="province"
+            class="btn"
+            title="Kembali ke seluruh Jawa Timur"
+            aria-label="Kembali ke seluruh Jawa Timur"
+          >
+            <i data-icon="locate"></i><span>Seluruh Jatim</span>
+          </button>
+        </div>
+      </div>
+      <section id="activation" aria-label="Aktivasi Google Maps">
+        <div class="base-info">
+          <i data-icon="globe"></i>
+          <div>
+            <strong id="baseMessage">Google Maps sebagai peta dasar</strong>
+            <p id="baseDetails">
+              Aktifkan dengan kunci Maps JavaScript API.
+              <a
+                href="https://developers.google.com/maps/documentation/javascript/demo-key"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Dapatkan kunci demo <i data-icon="external-link"></i
+              ></a>
+            </p>
+          </div>
+        </div>
+        <form id="setup" autocomplete="off">
+          <input
+            id="browserKey"
+            type="password"
+            required
+            aria-label="Kunci browser Maps JavaScript API"
+            placeholder="Kunci API Google Maps"
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button class="btn primary" id="startKey" type="submit">Aktifkan</button>
+        </form>
+        <small id="privacy"
+          >Kunci berlaku selama tab ini terbuka. Kunci standar dapat dikenai biaya oleh Google.
+          <button type="button" id="keyHelp">Cara penggunaan</button></small
+        >
+      </section>
+      <div id="alert" role="status" hidden></div>
+      <div class="explorer">
+        <section class="card globe" id="mapPanel" aria-labelledby="globeTitle">
+          <div class="cardhead">
+            <h2><i data-icon="earth"></i><span id="globeTitle">Pratinjau lokal</span></h2>
+            <div class="seg basemap" aria-label="Peta dasar" role="group">
+              <button data-type="roadmap" aria-pressed="false" title="Google Maps · Peta jalan">
+                Jalan
+              </button>
+              <button
+                data-type="hybrid"
+                aria-pressed="false"
+                title="Google Maps · Citra satelit dengan label"
+              >
+                Satelit
+              </button>
+              <button data-type="terrain" aria-pressed="false" title="Google Maps · Medan">Medan</button>
+              <button data-type="local" aria-pressed="true">Lokal</button>
+            </div>
+            <button
+              class="box-btn"
+              id="big"
+              aria-label="Perbesar tampilan peta"
+              title="Perbesar tampilan peta"
+            >
+              <i data-icon="maximize"></i>
+            </button>
+          </div>
+          <div id="scene">
+            <div id="googleHost" hidden></div>
+            <div id="localHost">
+              <div id="canvas">
+                <svg id="map" role="group" aria-label="Peta tematik interaktif Jawa Timur"></svg>
+                <span hidden id="arrows"
+                  >Pindah wilayah dengan tombol panah. Tekan Enter untuk memilih.</span
+                >
+                <div id="scale"></div>
+                <div class="maptools">
+                  <button id="zoomIn" title="Perbesar" aria-label="Perbesar">
+                    <i data-icon="plus"></i>
+                  </button>
+                  <button id="zoomOut" title="Perkecil" aria-label="Perkecil">
+                    <i data-icon="minus"></i>
+                  </button>
+                  <button id="homeMap" title="Atur ulang peta tematik" aria-label="Atur ulang peta tematik">
+                    <i data-icon="locate"></i>
+                  </button>
+                </div>
+                <div id="mapTip" role="tooltip" hidden></div>
+              </div>
+            </div>
+
+            <div id="loading" role="status" hidden>Memuat Google Maps…</div>
+          </div>
+          <div class="place-strip">
+            <span class="pin"><i data-icon="map-pin"></i></span>
+            <div aria-live="polite" id="focusDetails">
+              <strong id="placeName">Jawa Timur</strong><small id="placeInfo"></small>
+            </div>
+            <div id="hoverRead" hidden></div>
+            <a id="go" class="btn" rel="noopener noreferrer" target="_blank"
+              >Buka<span> Google Maps</span><i data-icon="external-link"></i
+            ></a>
+          </div>
+        </section>
+        <aside class="card thematic" aria-labelledby="themeTitle">
+          <div class="cardhead">
+            <h2 id="themeTitle"><i data-icon="layers-3"></i>Lapisan data</h2>
+            <button id="kml" class="tiny" title="Ekspor lapisan aktif ke KML untuk Google My Maps">
+              <i data-icon="download"></i>Unduh KML
+            </button>
+          </div>
+          <div class="pickers">
+            <select id="indicator" aria-label="Indikator peta">
+              <optgroup label="Jatim Hijau">
+                <option value="shown">Sampah terkelola</option>
+                <option value="water">Indeks kualitas air</option>
+              </optgroup>
+              <optgroup label="Jatim Siaga">
+                <option value="damaged">Jalan rusak</option>
+                <option value="risk">Indeks risiko bencana</option>
+              </optgroup>
+              <optgroup label="Jatim Sehat">
+                <option value="per100k">Puskesmas per 100.000 jiwa</option>
+                <option value="perArea">Puskesmas per 1.000 km²</option>
+                <option value="clinics">Jumlah puskesmas</option>
+                <option value="inpatient">Puskesmas rawat inap</option>
+                <option value="outpatient">Puskesmas nonrawat inap</option>
+                <option value="perClinic">Penduduk per puskesmas</option>
+                <option value="population">Penduduk (Siaga &amp; Sehat)</option>
+              </optgroup>
+              <optgroup label="Pasar kerja">
+                <option value="ratio">Lowongan per 100 pencari</option>
+                <option value="jobs">Lowongan kerja</option>
+                <option value="seekers">Pencari kerja</option>
+                <option value="placed">Penempatan</option>
+              </optgroup>
+            </select>
+            <select id="year" aria-label="Tahun data lingkungan">
+              <option>2023</option>
+              <option selected>2024</option>
+              <option>2025</option>
+            </select>
+            <select id="gender" aria-label="Jenis kelamin" hidden>
+              <option value="">Semua</option>
+              <option value="M">Laki-laki</option>
+              <option value="F">Perempuan</option>
+            </select>
+            <span id="period" hidden></span>
+          </div>
+          <div class="layer-settings">
+            <label
+              ><input type="checkbox" id="areas" checked /><span>Batas dan warna wilayah</span
+              ><small>38</small></label
+            >
+            <label id="lineLabel"
+              ><input type="checkbox" id="lines" /><span>Jaringan jalan provinsi</span
+              ><small id="roadCount"></small
+            ></label>
+            <label id="opacityLabel"
+              >Opasitas warna<input id="opacity" type="range" min="0" max="100" value="22" /><output
+                id="percent"
+                for="opacity"
+                >22%</output
+              ></label
+            >
+          </div>
+          <div id="scaleKey"></div>
+          <div id="insight" aria-live="polite"></div>
+          <button class="attribution" data-sources>
+            <i data-icon="database"></i><span id="credits"></span><i data-icon="arrow-up-right"></i>
+          </button>
+        </aside>
+      </div>
+      <section class="card ranking">
+        <div class="cardhead">
+          <h2><i data-icon="chart-column-decreasing"></i>Perbandingan Wilayah</h2>
+          <button id="order" class="tiny"></button>
+          <button id="more" class="tiny"></button>
+        </div>
+        <div id="tiles"></div>
+        <p id="caveat"></p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Lab Peta Jatim &nbsp;·&nbsp; Open Data &amp; Satu Peta Jawa Timur</span>
+      <button data-sources id="sourceTime"></button>
+    </footer>
+    <dialog id="pop" aria-labelledby="popTitle">
+      <div class="topline">
+        <h2 id="popTitle"></h2>
+        <button class="box-btn" id="close" aria-label="Tutup"><i data-icon="x"></i></button>
+      </div>
+      <div class="popbody">
+        <section id="how">
+          <h3>Gunakan Google Maps sebagai peta dasar</h3>
+          <p>
+            Untuk latihan, lihat
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://developers.google.com/maps/documentation/javascript/demo-key"
+              >Maps Demo Key</a
+            >
+            dari Google. Anda juga dapat memakai
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://developers.google.com/maps/documentation/javascript/get-api-key"
+              >kunci browser Maps JavaScript API</a
+            >
+            yang dibatasi untuk situs ini. Penggunaan kunci standar mengikuti penagihan akun Google.
+          </p>
+          <p>
+            Pilih <b>Jalan</b>, <b>Satelit</b>, atau <b>Medan</b>. Masukkan kunci pada kolom aktivasi lalu
+            klik <b>Aktifkan</b>. Kunci dikirim ke Google untuk memuat peta dan tidak disimpan oleh aplikasi
+            setelah halaman dimuat ulang.
+          </p>
+          <p id="fileHint" hidden>
+            Jika kunci dibatasi menurut alamat situs, buka halaman ini melalui server lokal sesuai panduan.
+            Di Mac, gunakan <b>Jalankan Peta.command</b>.
+          </p>
+          <h3>Atur lapisan pada satu peta</h3>
+          <p>
+            Opasitas awal 22% menjaga nama tempat tetap terbaca. Geser ke kiri untuk melihat lebih
+            banyak detail peta dasar atau ke kanan untuk mempertegas warna wilayah. Matikan batas dan
+            warna untuk melihat jaringan jalan saja. Garis menunjukkan jalur jalan provinsi, tanpa
+            informasi titik kerusakan.
+          </p>
+          <p>
+            Klik wilayah untuk melihat nilainya. Pilih <b>Seluruh Jatim</b> untuk kembali ke skala provinsi.
+            Warna makin pekat menunjukkan nilai lebih tinggi. Arsiran atau abu-abu menunjukkan data kosong.
+            Angka nol ikut dihitung.
+          </p>
+          <p>
+            Persentase dan indeks memakai rerata wilayah. Panjang jalan rusak, penduduk, puskesmas, dan
+            catatan pasar kerja dijumlahkan. Rasio provinsi memakai total masing-masing indikator.
+            Untuk menghitung puskesmas per 100.000 jiwa, bagi seluruh puskesmas dengan jumlah penduduk
+            Jawa Timur lalu kalikan 100.000.
+          </p>
+          <p>
+            Tanpa kunci atau koneksi internet, <b>Lokal</b> menampilkan peta tematik dari Satu Peta Jatim.
+            Untuk memakai lapisan di
+            <a href="https://mymaps.google.com/" target="_blank" rel="noopener noreferrer">Google My Maps</a
+            >, klik <b>Unduh KML</b>, lalu impor berkasnya ke peta Anda.
+          </p>
+          <button class="btn primary" data-sources>Sumber API</button>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>

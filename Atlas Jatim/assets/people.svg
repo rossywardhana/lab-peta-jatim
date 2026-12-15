@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 86" fill="none">
+  <defs>
+    <radialGradient id="head" cx=".27" cy=".2" r=".84">
+      <stop stop-color="#95cbff"/><stop offset=".5" stop-color="#5b9bff"/><stop offset="1" stop-color="#366dea"/>
+    </radialGradient>
+    <radialGradient id="rearHead" cx=".25" cy=".2" r=".86">
+      <stop stop-color="#d4f2ff"/><stop offset=".54" stop-color="#a2d6ff"/><stop offset="1" stop-color="#68abf9"/>
+    </radialGradient>
+    <linearGradient id="rear" x1=".1" y1=".2" x2=".9" y2=".72">
+      <stop stop-color="#bbebff"/><stop offset=".5" stop-color="#8fc9ff"/><stop offset="1" stop-color="#589af9"/>
+    </linearGradient>
+    <linearGradient id="body" x1=".16" y1=".1" x2=".77" y2=".91">
+      <stop stop-color="#8dc9ff"/><stop offset=".42" stop-color="#5796ff"/><stop offset="1" stop-color="#316cee"/>
+    </linearGradient>
+    <filter id="blur" x="-25%" y="-75%" width="150%" height="250%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+  <ellipse cx="50" cy="68" rx="42" ry="9" fill="#4387f4" opacity=".19" filter="url(#blur)"/>
+  <circle cx="22" cy="29" r="11" fill="url(#rearHead)"/>
+  <circle cx="78" cy="29" r="11" fill="url(#rearHead)"/>
+  <path d="M4 60C4 50 11 43 22 43S40 50 40 60V61C40 69 4 69 4 61Z" fill="url(#rear)"/>
+  <path d="M60 60C60 50 67 43 78 43S96 50 96 60V61C96 69 60 69 60 61Z" fill="url(#rear)"/>
+  <path d="M22 67Q22 53 32 46C37 49 40 54 40 61Q40 67 22 67ZM78 67Q78 53 68 46C63 49 60 54 60 61Q60 67 78 67Z" fill="#2f68d5" opacity=".16"/>
+  <circle cx="50" cy="24" r="15" fill="url(#head)"/>
+  <path d="M25 66C25 51 36 42 50 42S75 51 75 66V68C75 79 25 79 25 68Z" fill="url(#body)"/>
+  <path d="M27 59Q33 43 50 43Q63 43 70 54Q63 45 50 45Q34 45 27 59Z" fill="white" opacity=".2"/>
+</svg>

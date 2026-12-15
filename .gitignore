@@ -1,0 +1,24 @@
+# Pengaturan lokal dan berkas sementara
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Konfigurasi pribadi dan kunci
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+
+# Paket hasil ekspor
+*.zip

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c3336" />
+    <meta
+      name="description"
+      content="Jelajahi pasar kerja, lingkungan, kondisi jalan, dan sebaran puskesmas di 38 kabupaten dan kota lewat peta interaktif Open Data dan Satu Peta Jawa Timur."
+    />
+    <title>Jawa Timur dalam Peta · Lab Peta Jatim</title>
+    <link rel="icon" href="beranda/logo.svg" />
+    <link rel="stylesheet" href="Lab%20Peta%20Jatim/assets/dashboard.css" />
+    <link rel="stylesheet" href="Lab%20Peta%20Jatim/sumber.css" />
+    <link rel="stylesheet" href="beranda/intro.css" />
+    <script defer src="Lab%20Peta%20Jatim/assets/icons.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/assets/dashboard.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/coast.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/batas.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/kerja.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/hijau.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/siaga.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/sehat.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/data/jalan.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/indikator.js"></script>
+    <script defer src="Lab%20Peta%20Jatim/sumber.js"></script>
+    <script defer src="beranda/intro.js"></script>
+  </head>
+  <body id="beranda" data-topic="beranda">
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="#beranda" aria-current="page" aria-label="Lab Peta Jatim · Beranda"
+          ><img src="beranda/logo.svg" width="40" height="40" alt="" />Lab Peta <b>Jatim</b></a
+        >
+        <nav aria-label="Dashboard"></nav>
+        <div class="actions">
+          <button class="btn plain" data-open="guide" aria-haspopup="dialog" aria-label="Panduan">
+            <i data-icon="book-open" data-size="18"></i><span>Panduan</span>
+          </button>
+          <button class="btn outlined" data-open="sources" aria-haspopup="dialog">
+            <i data-icon="database" data-size="18"></i>Sumber API
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <h1 id="title">Jawa Timur dalam Peta</h1>
+          <p>Bandingkan data pasar kerja, lingkungan, jalan, dan puskesmas di 38 kabupaten dan kota.</p>
+        </div>
+        <a href="#dashboard" class="btn explore"
+          >Jelajahi dashboard <i data-icon="arrow-down" data-size="17"></i
+        ></a>
+      </section>
+      <div class="statusbar">
+        <button class="attribution" data-open="sources" aria-haspopup="dialog">
+          <i data-icon="database" data-size="15"></i>
+          <span><b>Sumber API</b> · Open Data Jatim &amp; Satu Peta Jatim</span>
+          <i data-icon="arrow-up-right" data-size="15"></i>
+        </button>
+        <span class="snapshot"
+          ><i data-icon="calendar-days" data-size="15"></i>Salinan data · 14 Des 2026</span
+        >
+      </div>
+      <section id="metrics" aria-label="Ringkasan koleksi">
+        <article>
+          <div class="metricicon" style="--tint: #157abe">
+            <i data-icon="map-pin" data-size="24"></i>
+          </div>
+          <div>
+            <div class="kpi-title">Cakupan wilayah</div>
+            <div class="kpi-value"><span id="totalRegions">38</span><small>kabupaten/kota</small></div>
+          </div>
+        </article>
+        <article>
+          <div class="metricicon" style="--tint: #07835f">
+            <i data-icon="layout-grid" data-size="24"></i>
+          </div>
+          <div>
+            <div class="kpi-title">Koleksi peta</div>
+            <div class="kpi-value"><span id="totalThemes">4</span><small>dashboard</small></div>
+          </div>
+        </article>
+        <article>
+          <div class="metricicon" style="--tint: #c35a20">
+            <i data-icon="database" data-size="24"></i>
+          </div>
+          <div>
+            <div class="kpi-title">Open Data Jatim</div>
+            <div class="kpi-value"><span id="totalTables">7</span><small>tabel</small></div>
+          </div>
+        </article>
+        <article>
+          <div class="metricicon" style="--tint: #7755bd"><i data-icon="layers" data-size="24"></i></div>
+          <div>
+            <div class="kpi-title">Satu Peta Jatim</div>
+            <div class="kpi-value"><span id="totalLayers">2</span><small>lapisan</small></div>
+          </div>
+        </article>
+      </section>
+      <section class="collection" id="dashboard" aria-labelledby="heading">
+        <div class="section-head">
+          <h2 id="heading">Dashboard tematik</h2>
+          <label class="picker">
+            <i data-icon="map-pin" data-size="17"></i>
+            <select id="region" aria-label="Pilih kabupaten atau kota">
+              <option value="">Semua wilayah</option>
+            </select>
+            <i data-icon="chevron-down" data-size="16"></i>
+          </label>
+        </div>
+        <noscript>Aktifkan JavaScript untuk melihat pratinjau dan membuka peta interaktif.</noscript>
+        <div class="cards">
+          <a class="card atlas" href="Atlas%20Jatim/index.html#peta" data-visit="atlas" data-key="ratio">
+            <div class="preview">
+              <canvas role="img" aria-label="Rasio lowongan per 100 pencari kerja pada 2025"></canvas>
+              <span class="topic"><i data-icon="briefcase-business" data-size="16"></i>Pasar kerja</span>
+            </div>
+            <div class="content">
+              <h3>Atlas Jatim</h3>
+              <p>Bandingkan jumlah pencari kerja, lowongan, dan penempatan tenaga kerja.</p>
+              <div class="reading" hidden></div>
+              <div class="card-foot">
+                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span><i data-icon="calendar-days" data-size="15"></i>2025</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="card hijau"
+            href="Lab%20Peta%20Jatim/index.html#hijau"
+            data-visit="hijau"
+            data-key="waste"
+          >
+            <div class="preview">
+              <canvas role="img" aria-label="Persentase sampah yang dikelola pada 2024"></canvas>
+              <span class="topic"><i data-icon="leaf" data-size="16"></i>Lingkungan</span>
+            </div>
+            <div class="content">
+              <h3>Jatim Hijau</h3>
+              <p>Telusuri perubahan pengelolaan sampah dan kualitas air dari tahun ke tahun.</p>
+              <div class="reading" hidden></div>
+              <div class="card-foot">
+                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span><i data-icon="calendar-days" data-size="15"></i>2023–2025</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="card siaga"
+            href="Lab%20Peta%20Jatim/index.html#siaga"
+            data-visit="siaga"
+            data-key="damaged"
+          >
+            <div class="preview">
+              <canvas
+                role="img"
+                aria-label="Panjang jalan provinsi yang rusak pada semester II 2025"
+              ></canvas>
+              <span class="topic"><i data-icon="route" data-size="16"></i>Infrastruktur</span>
+            </div>
+            <div class="content">
+              <h3>Jatim Siaga</h3>
+              <p>Simulasikan prioritas perbaikan jalan berdasarkan kerusakan dan risiko bencana.</p>
+              <div class="reading" hidden></div>
+              <div class="card-foot">
+                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span><i data-icon="calendar-days" data-size="15"></i>2024–2025</span>
+              </div>
+            </div>
+          </a>
+          <a
+            class="card sehat"
+            href="Lab%20Peta%20Jatim/sehat.html"
+            data-visit="sehat"
+            data-key="per100k"
+          >
+            <div class="preview">
+              <canvas role="img" aria-label="Jumlah puskesmas per 100.000 penduduk pada 2025"></canvas>
+              <span class="topic"><i data-icon="hospital" data-size="16"></i>Kesehatan</span>
+            </div>
+            <div class="content">
+              <h3>Jatim Sehat</h3>
+              <p>Bandingkan jumlah puskesmas per 100.000 penduduk antarwilayah.</p>
+              <div class="reading" hidden></div>
+              <div class="card-foot">
+                <span>Buka dashboard <i data-icon="arrow-right" data-size="16"></i></span>
+                <span><i data-icon="calendar-days" data-size="15"></i>2025</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <p role="status" class="sr-only" id="message"></p>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <span><i data-icon="database" data-size="16"></i> Sumber data</span>
+        <a href="https://opendata.jatimprov.go.id/" target="_blank" rel="noopener noreferrer"
+          >Open Data Jatim <i data-icon="arrow-up-right" data-size="14"></i
+        ></a>
+        <a href="https://satupeta.jatimprov.go.id/" target="_blank" rel="noopener noreferrer"
+          >Satu Peta Jatim <i data-icon="arrow-up-right" data-size="14"></i
+        ></a>
+        <button data-open="sources">
+          Lihat semua API <i data-icon="arrow-right" data-size="15"></i>
+        </button>
+      </div>
+    </footer>
+    <dialog class="src-dialog" id="sources" aria-labelledby="source-title">
+      <div class="src-top">
+        <div>
+          <h2 id="source-title">Sumber data &amp; API</h2>
+          <p>Open Data Jatim dan Satu Peta Jatim · Salinan 14 Desember 2026</p>
+        </div>
+        <button class="src-close" aria-label="Tutup" autofocus><i data-icon="x"></i></button>
+      </div>
+      <div class="src-scroll">
+        <p class="src-help">
+          Pilih sumber untuk melihat produsen, periode, dan URL yang dipakai dashboard.
+        </p>
+        <div class="src-list"></div>
+        <p class="src-credits">
+          Garis pantai dari
+          <a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener noreferrer"
+            >World Atlas</a
+          >. Ilustrasi Bromo dibuat dengan bantuan AI.
+        </p>
+      </div>
+    </dialog>
+    <dialog class="src-dialog" id="guide" aria-labelledby="guide-title">
+      <div class="src-top">
+        <div>
+          <h2 id="guide-title">Panduan menjelajah</h2>
+          <p>Empat dashboard · 29 kabupaten dan 9 kota</p>
+        </div>
+        <button class="src-close" aria-label="Tutup" autofocus><i data-icon="x"></i></button>
+      </div>
+      <div class="src-scroll">
+        <img
+          class="art"
+          src="beranda/bromo.webp"
+          width="2172"
+          height="724"
+          alt="Ilustrasi Bromo Tengger Semeru"
+        />
+        <h3>Pilih wilayah</h3>
+        <p>
+          Gunakan menu <b>Semua wilayah</b> untuk menyorot satu kabupaten atau kota. Keempat kartu
+          menampilkan nilai untuk daerah yang sama. Buka kartu atau gunakan menu di atas untuk membaca
+          rinciannya.
+        </p>
+        <h3>Pindah dashboard</h3>
+        <p>
+          Tutup rincian wilayah jika terbuka, lalu pilih dashboard lain di bilah atas untuk melihat
+          daerah yang sama. Garis berwarna menandai halaman aktif. Klik logo <b>Lab Peta Jatim</b>
+          untuk kembali ke beranda.
+        </p>
+        <h3>Baca warna peta</h3>
+        <p>
+          Warna makin pekat menunjukkan nilai yang lebih tinggi dalam satu tema. Arsiran abu-abu berarti
+          data tidak tersedia. Setiap peta menggunakan satuan yang berbeda.
+        </p>
+        <ul>
+          <li class="atlas">
+            <i data-icon="briefcase-business"></i
+            ><span
+              ><b>Atlas Jatim</b> menampilkan lowongan per 100 pencari kerja terdaftar pada 2025.</span
+            >
+          </li>
+          <li class="hijau">
+            <i data-icon="leaf"></i
+            ><span
+              ><b>Jatim Hijau</b> menampilkan persentase sampah yang dikelola pada 2024. Dashboard juga
+              memuat kualitas air dan data 2023–2025.</span
+            >
+          </li>
+          <li class="siaga">
+            <i data-icon="route"></i
+            ><span
+              ><b>Jatim Siaga</b> menampilkan panjang jalan provinsi yang rusak pada semester II 2025.
+              Garis mengikuti jaringan jalan provinsi. Data kerusakan hanya tersedia per wilayah.</span
+            >
+          </li>
+          <li class="sehat">
+            <i data-icon="hospital"></i
+            ><span
+              ><b>Jatim Sehat</b> menampilkan jumlah puskesmas per 100.000 penduduk pada 2025. Rasio ini
+              belum memperhitungkan jarak tempuh atau kapasitas pelayanan.</span
+            >
+          </li>
+        </ul>
+        <h3>Peta lokal dan Google Maps</h3>
+        <p>
+          Keempat dashboard memakai salinan data lokal dan bisa dibuka tanpa internet. Untuk mengubah
+          peta dasar, buka <a href="Lab%20Peta%20Jatim/maps.html" data-visit="maps">Google Maps</a> dan
+          aktifkan kunci Maps JavaScript API saat terhubung ke internet.
+        </p>
+        <button data-open="sources"><i data-icon="database" data-size="17"></i>Lihat sumber API</button>
+      </div>
+    </dialog>
+  </body>
+</html>

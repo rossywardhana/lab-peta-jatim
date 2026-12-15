@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c3336" />
+    <meta
+      name="description"
+      content="Peta puskesmas di 38 kabupaten dan kota Jawa Timur, dengan tujuh indikator, peringkat wilayah, dan klaster LISA."
+    />
+    <title>Jatim Sehat · Sebaran Puskesmas</title>
+    <link rel="icon" href="assets/emblem.svg" />
+    <link rel="stylesheet" href="assets/dashboard.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="sumber.css" />
+    <link rel="stylesheet" href="sehat.css" />
+    <script defer src="assets/icons.js"></script>
+    <script defer src="assets/dashboard.js"></script>
+    <script defer src="assets/topo.min.js"></script>
+    <script defer src="data/coast.js"></script>
+    <script defer src="data/batas.js"></script>
+    <script defer src="data/siaga.js"></script>
+    <script defer src="data/sehat.js"></script>
+    <script defer src="sumber.js"></script>
+    <script defer src="indikator.js"></script>
+    <script defer src="map.js"></script>
+    <script defer src="sehat.js"></script>
+  </head>
+  <body data-topic="sehat">
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="index.html"
+          ><img src="assets/emblem.svg" width="40" height="40" alt="" />Lab Peta <b>Jatim</b></a
+        >
+        <nav aria-label="Dashboard"></nav>
+        <div class="actions">
+          <button class="btn plain" data-guide aria-label="Panduan">
+            <i data-icon="book-open"></i><span>Panduan</span>
+          </button>
+          <button class="btn outlined" data-sources><i data-icon="database"></i>Sumber API</button>
+        </div>
+      </div>
+    </header>
+    <noscript>Aktifkan JavaScript untuk menjelajahi peta dan peringkat puskesmas.</noscript>
+    <main class="wrap">
+      <span id="arrows" hidden
+        >Gunakan tombol panah untuk berpindah wilayah dan Enter untuk memilihnya.</span
+      >
+      <section class="hero">
+        <div>
+          <h1>Sebaran Puskesmas</h1>
+          <p id="byline">
+            Bandingkan jumlah puskesmas dengan penduduk dan luas wilayah di 38 kabupaten dan kota Jawa
+            Timur.
+          </p>
+        </div>
+        <span class="btn year"><i data-icon="calendar-days"></i>2025</span>
+      </section>
+      <div class="statusbar">
+        <button class="attribution" data-sources>
+          <i data-icon="database"></i
+          ><span><b>Sumber API</b> · Dinkes, Kependudukan &amp; Satu Peta</span
+          ><i data-icon="arrow-up-right"></i>
+        </button>
+        <div class="minor-actions">
+          <a
+            href="https://claude.ai/artifact/68hAE7WxZXwe9j7YS9NaUA"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Versi Claude <i data-icon="arrow-up-right"></i
+          ></a>
+          <button data-csv><i data-icon="download"></i>Unduh CSV</button>
+        </div>
+      </div>
+      <section id="metrics" aria-label="Ringkasan provinsi"></section>
+      <div class="workspace">
+        <section class="card map-card" id="mapPanel" aria-label="Peta sebaran puskesmas">
+          <div class="cardhead">
+            <label class="select-wrap">
+              <i data-icon="map"></i>
+              <select id="indicator" aria-label="Indikator peta"></select>
+              <i data-icon="chevron-down"></i>
+            </label>
+            <div id="mode">
+              <div class="seg">
+                <button id="numbers" aria-pressed="true">Nilai indikator</button>
+                <button id="clusters" aria-pressed="false">Klaster LISA</button>
+              </div>
+            </div>
+            <button
+              class="box-btn"
+              id="expandMap"
+              title="Perbesar tampilan peta"
+              aria-label="Perbesar tampilan peta"
+            >
+              <i data-icon="maximize"></i>
+            </button>
+          </div>
+          <div id="canvas">
+            <svg id="map" role="group" aria-label="Peta interaktif 38 wilayah Jawa Timur"></svg>
+            <div id="tags"><span class="tag" id="focusLabel"></span></div>
+            <div class="maptools">
+              <button id="zoomIn" aria-label="Perbesar" title="Perbesar">
+                <i data-icon="plus"></i>
+              </button>
+              <button id="zoomOut" aria-label="Perkecil" title="Perkecil">
+                <i data-icon="minus"></i>
+              </button>
+              <button id="homeMap" aria-label="Atur ulang peta" title="Atur ulang peta">
+                <i data-icon="locate"></i>
+              </button>
+            </div>
+            <div id="scale"></div>
+            <div id="mapTip" role="tooltip" hidden></div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div id="mapCaption">
+            <span id="mapNote"></span>
+            <button class="tiny" data-guide><i data-icon="circle-help"></i>Cara membaca</button>
+          </div>
+        </section>
+        <aside id="analysisPanel" class="card" aria-label="Rincian wilayah">
+          <div class="cardhead">
+            <label class="select-wrap">
+              <i data-icon="map-pin"></i>
+              <select id="district" aria-label="Pilih kabupaten atau kota"></select>
+              <i data-icon="chevron-down"></i>
+            </label>
+            <button
+              id="locate"
+              class="box-btn"
+              aria-label="Perbesar wilayah ini"
+              title="Perbesar wilayah ini"
+            >
+              <i data-icon="crosshair"></i>
+            </button>
+          </div>
+          <div id="report" aria-live="polite" aria-atomic="true"></div>
+          <a id="districtMap" class="tiny" href="maps.html?indikator=per100k"
+            >Lihat di Google Maps <i data-icon="arrow-right"></i
+          ></a>
+        </aside>
+      </div>
+      <section class="card tablecard" aria-labelledby="tableTitle">
+        <div class="cardhead">
+          <h2 id="tableTitle"><i data-icon="list-ordered"></i>Peringkat wilayah</h2>
+          <label class="searchbox"
+            ><i data-icon="search"></i
+            ><input
+              type="search"
+              id="search"
+              placeholder="Cari nama atau kode wilayah"
+              aria-label="Cari nama atau kode wilayah"
+          /></label>
+          <button id="order" class="btn csv"></button>
+        </div>
+        <div id="tableNote">
+          <span id="rankingNote"></span>
+          <button class="tiny" data-csv><i data-icon="download"></i>CSV</button>
+        </div>
+        <div class="scroll">
+          <table id="table">
+            <thead>
+              <tr>
+                <th scope="col">Kabupaten/kota</th>
+                <th scope="col" id="rankMetric"></th>
+                <th scope="col">Puskesmas</th>
+                <th scope="col">Rawat inap</th>
+                <th scope="col">Nonrawat inap</th>
+                <th scope="col">Penduduk</th>
+                <th scope="col">Luas (km²)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="count"><span id="total"></span><button id="more">Tampilkan semua</button></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>Lab Peta Jatim &nbsp;·&nbsp; Open Data &amp; Satu Peta Jawa Timur</span>
+      <button data-sources id="sourceTime"></button>
+    </footer>
+    <dialog id="pop" aria-labelledby="popTitle">
+      <div class="topline">
+        <h2 id="popTitle"><i data-icon="book-open"></i>Panduan Jatim Sehat</h2>
+        <button class="box-btn" id="close" aria-label="Tutup"><i data-icon="x"></i></button>
+      </div>
+      <div class="popbody">
+        <h3>Di mana jumlah dan rasio memberi gambaran berbeda?</h3>
+        <p>
+          Pilih Kab. Malang, lalu Kota Mojokerto. Bandingkan <b>Jumlah puskesmas</b> dengan
+          <b>Puskesmas per 100.000 jiwa</b>. Gunakan daftar peringkat atau klik wilayah di peta. Pada
+          papan ketik, gunakan panah dan Enter.
+        </p>
+        <p class="formula">Rasio per 100.000 jiwa = jumlah puskesmas ÷ jumlah penduduk × 100.000.</p>
+        <p>
+          Puskesmas rawat inap dan nonrawat inap dijumlahkan per wilayah. Penduduk semester II 2025
+          berasal dari penjumlahan laki-laki dan perempuan. Rasio provinsi dihitung dari total seluruh
+          wilayah.
+        </p>
+        <p>
+          Rasio per 1.000 km² memakai luas wilayah dari tabel demo. Kelas warna dipilih untuk latihan.
+          Nilai yang tinggi atau rendah belum menjelaskan kapasitas, waktu tempuh, atau mutu layanan.
+        </p>
+        <h3>Apa arti klaster LISA?</h3>
+        <p>
+          Mode ini khusus untuk puskesmas per 100.000 jiwa. Klaster tinggi menunjukkan wilayah dengan
+          rasio tinggi yang dikelilingi tetangga bernilai tinggi. Hal serupa berlaku untuk klaster
+          rendah. Abu-abu menunjukkan hasil yang tidak signifikan dalam uji lokal.
+        </p>
+        <p>
+          Hasil mengikuti materi demo 2025 dengan 9.999 permutasi dan ambang lokal p &lt; 0,05. Dua
+          wilayah dianggap bertetangga jika berbagi sisi atau titik sudut. Moran’s I global sebesar 0,292
+          dengan p sekitar 0,01.
+        </p>
+        <p class="note">
+          <i data-icon="info"></i>LISA memakai hasil analisis yang tersimpan. Jika pembaruan API mengubah
+          rasio dua desimal, klaster dinonaktifkan sampai analisis dihitung ulang atau salinan awal
+          dimuat kembali.
+        </p>
+        <button class="btn primary" data-sources><i data-icon="database"></i>Lihat sumber API</button>
+      </div>
+    </dialog>
+  </body>
+</html>

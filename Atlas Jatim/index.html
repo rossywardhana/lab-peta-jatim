@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c3336" />
+    <title>Atlas Jatim · Pasar Kerja Jawa Timur</title>
+    <link rel="icon" href="../Lab%20Peta%20Jatim/assets/emblem.svg" />
+    <link rel="stylesheet" href="../Lab%20Peta%20Jatim/assets/dashboard.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="simulasi.css" />
+    <script defer src="../Lab%20Peta%20Jatim/assets/icons.js"></script>
+    <script defer src="../Lab%20Peta%20Jatim/assets/dashboard.js"></script>
+    <script defer src="data/atlas.js"></script>
+    <script defer src="data/coast.js"></script>
+    <script defer src="assets/topo.min.js"></script>
+    <script defer src="map.js"></script>
+    <script defer src="lab.js"></script>
+    <script defer src="data/api.js"></script>
+    <script defer src="simulasi.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body data-topic="atlas">
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="#peta"
+          ><img src="../Lab%20Peta%20Jatim/assets/emblem.svg" width="40" height="40" alt="" />Lab Peta
+          <b>Jatim</b></a
+        >
+        <nav aria-label="Dashboard"></nav>
+        <div class="actions">
+          <button class="btn plain" data-guide="usage" aria-label="Panduan">
+            <i data-icon="book-open" data-size="18"></i><span>Panduan</span>
+          </button>
+          <button class="btn outlined" data-action="sources" aria-haspopup="dialog">
+            <i data-icon="database" data-size="18"></i>Sumber API
+          </button>
+        </div>
+      </div>
+    </header>
+    <noscript>Aktifkan JavaScript untuk memuat peta dan mengolah data lokal.</noscript>
+    <main class="wrap">
+      <div id="peta" hidden>
+        <section class="hero">
+          <div>
+            <h1>Pasar Kerja Jawa Timur</h1>
+            <p>
+              Bandingkan jumlah pencari kerja, lowongan, dan penempatan di 38 kabupaten dan kota Jawa
+              Timur.
+            </p>
+          </div>
+          <span class="btn year"><i data-icon="calendar-days" data-size="18"></i>2025</span>
+        </section>
+        <div class="statusbar" id="atlasTools">
+          <nav aria-label="Menu Atlas Jatim">
+            <a href="#peta" data-page="peta"><i data-icon="map"></i>Peta Interaktif</a>
+            <a href="#tabel" data-page="tabel"><i data-icon="table-2"></i>Tabel Data</a>
+            <a href="#simulasi" data-page="simulasi"><i data-icon="sliders-horizontal"></i>Simulasi</a>
+            <a href="#lab" data-page="lab"><i data-icon="flask-conical"></i>Lab Data</a>
+          </nav>
+
+          <div class="minor-actions">
+            <button
+              class="sync-btn"
+              data-action="sync"
+              title="Sinkronkan Open Data Jatim dan Satu Peta Jatim"
+            >
+              <i data-icon="refresh-cw" data-size="17"></i>Sinkronkan API
+            </button>
+            <button data-action="download"><i data-icon="download" data-size="17"></i>Unduh Data</button>
+          </div>
+        </div>
+        <section class="metrics" aria-label="Ringkasan Jawa Timur" id="metrics"></section>
+        <div class="dashboard">
+          <section class="panel map-panel" id="mapPanel" aria-label="Peta persebaran pasar kerja">
+            <div class="panel-title map-title">
+              <label class="selector indicator"
+                ><i data-icon="map" data-size="18"></i>
+                <select id="metric" aria-label="Indikator peta dan peringkat">
+                  <option value="ratio">Lowongan per 100 pencari</option>
+                  <option value="jobs">Lowongan kerja</option>
+                  <option value="seekers">Pencari kerja</option>
+                  <option value="placed">Penempatan</option>
+                </select>
+                <i data-icon="chevron-down" data-size="16"></i>
+              </label>
+              <div class="filters">
+                <label class="selector gender"
+                  ><i data-icon="users" data-size="17"></i>
+                  <select id="gender" aria-label="Jenis kelamin pada peta">
+                    <option value="">Semua gender</option>
+                    <option value="M">Laki-laki</option>
+                    <option value="F">Perempuan</option>
+                  </select>
+                  <i data-icon="chevron-down" data-size="16"></i
+                ></label>
+                <div class="search">
+                  <i data-icon="search"></i>
+                  <input
+                    id="search"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Cari wilayah"
+                    aria-label="Cari kabupaten atau kota berdasarkan nama atau kode"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="suggestions"
+                  />
+                  <kbd>/</kbd>
+                  <div class="popup" id="suggestions" role="listbox" hidden></div>
+                </div>
+              </div>
+              <button
+                class="square"
+                id="expand"
+                aria-label="Perbesar tampilan peta"
+                title="Perbesar tampilan peta"
+              >
+                <i data-icon="maximize" data-size="18"></i>
+              </button>
+            </div>
+            <div id="canvas">
+              <svg
+                id="map"
+                aria-label="Peta interaktif kabupaten dan kota di Jawa Timur"
+                role="group"
+              ></svg>
+              <div class="toolbox">
+                <div class="tools">
+                  <button id="zoomIn" title="Perbesar" aria-label="Perbesar">
+                    <i data-icon="plus"></i>
+                  </button>
+                  <button id="zoomOut" title="Perkecil" aria-label="Perkecil">
+                    <i data-icon="minus"></i>
+                  </button>
+                </div>
+                <div class="tools">
+                  <button
+                    id="homeMap"
+                    title="Kembali ke posisi awal"
+                    aria-label="Kembali ke posisi awal"
+                  >
+                    <i data-icon="locate" data-size="19"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="compass" aria-hidden="true">
+                U
+                <svg viewBox="0 0 26 30" fill="none">
+                  <path
+                    d="M13 1 24 28 13 22 2 28Z"
+                    fill="white"
+                    stroke="#30445a"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M13 1V22L2 28Z" fill="#30445a" />
+                </svg>
+              </div>
+              <div id="scale" aria-hidden="true"></div>
+              <div class="map-tip" id="mapTip" role="tooltip" hidden></div>
+            </div>
+            <div class="legend-row">
+              <div id="legend" aria-label="Legenda, pilih warna untuk menyorot wilayah"></div>
+              <div class="layers">
+                <button
+                  id="layers"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  title="Atur klasifikasi dan label"
+                >
+                  <i data-icon="layers" data-size="17"></i><span>Manual</span
+                  ><i data-icon="chevron-down" data-size="15"></i>
+                </button>
+                <div id="layerMenu" class="popup" hidden></div>
+              </div>
+            </div>
+          </section>
+          <section class="panel ranks" aria-labelledby="rankTitle">
+            <div class="panel-title">
+              <h2 id="rankTitle">
+                <i data-icon="chart-column-decreasing" data-size="23"></i>Peringkat Wilayah
+              </h2>
+              <button class="info" data-guide="method" aria-label="Penjelasan peringkat">
+                <i data-icon="info" data-size="18"></i>
+              </button>
+            </div>
+            <div class="segmented" id="rankTabs">
+              <button data-rank="top" aria-pressed="true">
+                <i data-icon="trending-up" data-size="17"></i>Tertinggi
+              </button>
+              <button data-rank="bottom" aria-pressed="false">
+                <i data-icon="trending-down" data-size="17"></i>Terendah
+              </button>
+            </div>
+            <ol id="ranking" aria-live="polite"></ol>
+            <button class="all" data-action="all">
+              Lihat semua wilayah<i data-icon="arrow-right" data-size="17"></i>
+            </button>
+          </section>
+        </div>
+        <aside class="spotlight">
+          <div class="bulb"><i data-icon="lightbulb" data-size="23"></i></div>
+          <div id="insight"></div>
+          <button class="btn compare" data-action="compare">
+            <i data-icon="columns-2" data-size="18"></i>Bandingkan Wilayah
+          </button>
+        </aside>
+      </div>
+      <div id="tabel" hidden></div>
+      <div id="simulasi" hidden></div>
+      <div id="lab" hidden></div>
+    </main>
+    <footer class="wrap">
+      <button data-guide="sources">
+        Open Data Jatim &amp; Satu Peta Jatim <i data-icon="arrow-up-right" data-size="15"></i>
+      </button>
+      <button data-action="sync" class="sync-footer">
+        <span id="sourceState">Salinan lokal</span
+        ><i data-icon="refresh-cw" data-size="15"></i>Sinkronkan API
+      </button>
+    </footer>
+    <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+  </body>
+</html>

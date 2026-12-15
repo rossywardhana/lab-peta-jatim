@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 86" fill="none">
+  <defs>
+    <linearGradient id="body" x1=".1" y1=".25" x2=".98" y2=".74">
+      <stop stop-color="#21c5af"/><stop offset=".68" stop-color="#0eb69f"/><stop offset="1" stop-color="#00a48f"/>
+    </linearGradient>
+    <linearGradient id="flap" x1=".12" y1="0" x2=".86" y2="1">
+      <stop stop-color="#73ecd6"/><stop offset=".54" stop-color="#41d8ba"/><stop offset="1" stop-color="#18c4a9"/>
+    </linearGradient>
+    <linearGradient id="side" x1=".1" y1=".1" x2=".5" y2=".96">
+      <stop stop-color="#05ae9d"/><stop offset="1" stop-color="#00897c"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".6" y2="1">
+      <stop stop-color="white"/><stop offset=".49" stop-color="#f4fffe"/><stop offset="1" stop-color="#aee3de"/>
+    </linearGradient>
+    <filter id="blur" x="-25%" y="-85%" width="150%" height="270%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+  <ellipse cx="49" cy="71" rx="42" ry="8" fill="#0bb497" opacity=".21" filter="url(#blur)"/>
+  <g transform="rotate(13 72 32)">
+    <rect x="54" y="8" width="37" height="50" rx="3" fill="#6fcac0"/>
+    <rect x="51" y="6" width="38" height="51" rx="3" fill="url(#paper)" stroke="#a9e7dc" stroke-width="1.65"/>
+    <path d="M57 15 59 17 62 13M57 23 59 25 62 21M57 31 59 33 62 29" stroke="#35bca8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M67 15H82M67 23H79M67 31H83M67 39H79" stroke="#88dcd2" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M30 32V23C30 20 32 18 35 18L52 20Q57 21 57 26V35" stroke="#00988d" stroke-width="5"/>
+  <path d="M28 34V25Q28 20 33 20L49 22Q54 23 54 28V36" stroke="#53d7c2" stroke-width="4"/>
+  <path d="M8 35 17 30Q19 29 24 29L76 35Q83 36 83 42V65Q83 70 80 72L70 77Z" fill="url(#side)"/>
+  <path d="M8 35 17 30Q19 29 24 29L76 35Q80 35.4 81 37L71 43Z" fill="#8feedd"/>
+  <g transform="matrix(1 .109 0 1 6 33)">
+    <rect width="68" height="37" rx="5" fill="url(#body)"/>
+    <path d="M0 8H68V15Q68 20 63 21L39 25H29L5 21Q0 20 0 15Z" fill="#038b80" opacity=".46"/>
+    <path d="M0 6Q0 0 6 0H62Q68 0 68 6V13Q68 18 63 19L39 23H29L5 19Q0 18 0 13Z" fill="url(#flap)"/>
+    <path d="M4 1H63" stroke="#ccfff4" stroke-width="1.2" opacity=".47"/>
+    <rect x="28" y="16" width="13" height="13" rx="2.6" fill="#008c80"/>
+    <rect x="28" y="15" width="12" height="12" rx="2.6" fill="#e5fff7"/>
+    <rect x="30.5" y="18" width="7" height="6.5" rx="1.6" fill="url(#side)"/>
+  </g>
+</svg>

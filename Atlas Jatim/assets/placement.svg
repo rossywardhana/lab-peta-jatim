@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 86" fill="none">
+  <defs>
+    <linearGradient id="paper" x1=".17" y1=".05" x2=".65" y2="1">
+      <stop stop-color="#fff8df"/><stop offset=".56" stop-color="#ffe4b3"/><stop offset="1" stop-color="#ffd58b"/>
+    </linearGradient>
+    <linearGradient id="back" x2=".65" y2="1">
+      <stop stop-color="#ffd78e"/><stop offset="1" stop-color="#ffb046"/>
+    </linearGradient>
+    <radialGradient id="badge" cx=".22" cy=".12" r=".87">
+      <stop stop-color="#ffbb5c"/><stop offset=".5" stop-color="#ff953d"/><stop offset="1" stop-color="#ff701f"/>
+    </radialGradient>
+    <filter id="blur" x="-25%" y="-90%" width="150%" height="280%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <ellipse cx="50" cy="73" rx="39" ry="7" fill="#e78635" opacity=".22" filter="url(#blur)"/>
+  <rect x="13" y="12" width="52" height="63" rx="5" transform="rotate(-9 39 43.5)" fill="url(#back)"/>
+  <g transform="rotate(5 49 39)">
+    <path d="M28 6H61L76 20V65Q76 70 71 70H28Q23 70 23 65V11Q23 6 28 6Z" fill="#fbb355"/>
+    <path d="M26 5H60L75 19V63Q75 68 70 68H26Q21 68 21 63V10Q21 5 26 5Z" fill="url(#paper)"/>
+    <path d="M60 5 75 19H64Q60 19 60 15Z" fill="#ffb44d"/>
+    <path d="M31 17H46" stroke="#ff9639" stroke-width="5" stroke-linecap="round"/>
+    <path d="M31 28H64M31 36H57M31 44H47" stroke="#edaa50" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M30 59Q45 41 38 57Q36 63 41 58Q46 52 45 57Q45 60 50 57" stroke="#ef9630" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <path d="M59 63 55 80 63 77 68 82 73 66 78 81 82 76 89 77 82 60Z" fill="#f99734"/>
+  <circle cx="71" cy="54" r="19" fill="#f57b23"/>
+  <circle cx="70" cy="52" r="19" fill="url(#badge)"/>
+  <circle cx="70" cy="52" r="16.1" stroke="#ffca72" stroke-width="1.3"/>
+  <path d="M62 52 68 58 79 46" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

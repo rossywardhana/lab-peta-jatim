@@ -1,0 +1,489 @@
+body[data-topic='sehat'] {
+  --accent: #6b45a6;
+  --soft: #f1ebfb;
+  --edge: clamp(16px, 1.55vw, 23px);
+}
+.hero {
+  background: #eeeafa;
+}
+.hero:before {
+  filter: hue-rotate(100deg) saturate(0.72);
+}
+.hero:after {
+  background: linear-gradient(93deg, #eeeafa 0%, #eeeafa 27%, #eeeafae0 39%, transparent 64%);
+}
+#byline {
+  color: #494964;
+}
+.year {
+  color: var(--accent);
+  background: #fffffff2;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #3d2b6418;
+}
+.minor-actions a {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 675;
+}
+.minor-actions a:hover {
+  text-decoration: underline;
+}
+.select-wrap {
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-width: 0;
+}
+.select-wrap svg {
+  color: var(--accent);
+  flex: none;
+}
+.select-wrap svg:last-child {
+  position: absolute;
+  right: 10px;
+  width: 16px;
+  pointer-events: none;
+}
+.select-wrap select {
+  cursor: pointer;
+  appearance: none;
+  min-width: 0;
+  border-radius: 9px;
+  font-weight: 685;
+  letter-spacing: -0.18px;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0 33px 0 37px;
+  height: 37px;
+  background: #faf9fd;
+  font-size: 13px;
+}
+.select-wrap select:hover {
+  border-color: #ad9dca;
+}
+.select-wrap svg:first-child {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+#indicator {
+  width: 253px;
+}
+#indicator:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+#analysisPanel {
+  padding-inline: var(--edge);
+}
+#analysisPanel .cardhead {
+  padding-inline: 0;
+}
+#analysisPanel label {
+  flex: 1;
+}
+#district {
+  font-weight: 760;
+  letter-spacing: -0.65px;
+  font-size: clamp(16px, 1.26vw, 19px);
+  width: 100%;
+  background: white;
+  border: 0;
+  padding-left: 27px;
+}
+#analysisPanel .select-wrap svg:first-child {
+  left: 0;
+  width: 20px;
+}
+#analysisPanel label:hover select {
+  background: var(--soft);
+}
+#report {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-around;
+  font-variant-numeric: tabular-nums;
+}
+.score {
+  background: var(--soft);
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 640;
+  color: #503675;
+}
+.score b {
+  font-weight: 800;
+  display: block;
+  font-size: clamp(22px, 1.85vw, 29px);
+  letter-spacing: -0.8px;
+  line-height: 1.22;
+  margin-top: 5px;
+  color: #54348b;
+}
+.score div:last-child {
+  display: grid;
+  gap: 7px;
+  text-align: right;
+  font-size: 11.5px;
+}
+.score strong {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff;
+  color: #553292;
+  font-weight: 720;
+}
+.score b,
+.score strong {
+  white-space: nowrap;
+}
+.compare {
+  font-size: 11.5px;
+  color: #5f497c;
+  text-align: left;
+  margin: 7px 0 0 2px;
+  font-weight: 600;
+}
+.breakdown {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+.share {
+  height: 10px;
+  border-radius: 6px;
+  background: #bba1ea;
+  margin: 11px 0 9px;
+  overflow: hidden;
+}
+.share i {
+  background: var(--accent);
+  height: 100%;
+  display: block;
+}
+.categories {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  color: #4c6270;
+  font-weight: 560;
+}
+.categories span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.categories span:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.categories span + span:before {
+  background: #bba1ea;
+}
+.categories b {
+  color: var(--ink);
+}
+dl {
+  margin: 8px 0 0;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+dl > div + div {
+  border-top: 1px solid #e6ebee;
+}
+dt {
+  font-weight: 560;
+  color: #51656d;
+}
+dd {
+  font-weight: 725;
+  margin: 0;
+  text-align: right;
+}
+#districtMap {
+  margin: 10px 0 19px;
+  gap: 7px;
+}
+#mapPanel {
+  scroll-margin-top: 10px;
+}
+#focusLabel {
+  --tone: #533688;
+}
+#selection {
+  stroke: #1c2b42;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2.2px;
+  fill: none;
+}
+#trace {
+  stroke-width: 1.7;
+  stroke: #113636;
+}
+.legend-single.lisa-key {
+  grid-template-columns: repeat(3, 1fr);
+}
+.legend-single span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#mapCaption {
+  padding-top: 6px;
+}
+#mapCaption .tiny,
+#tableNote .tiny,
+#districtMap {
+  font-size: 12.5px;
+  color: var(--accent);
+}
+#mapCaption svg,
+#tableNote svg,
+#districtMap svg {
+  width: 15px;
+}
+#table tbody tr.selected td {
+  background: var(--soft);
+  color: #532e90;
+}
+#table .place {
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  font-size: 11px;
+  background: #f2f1f7;
+  color: #5b4782;
+  border-radius: 8px;
+}
+#table .selected .place {
+  background: var(--accent);
+  color: white;
+}
+.gauge {
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 170px;
+}
+.gauge span {
+  display: block;
+  height: 7px;
+  border-radius: 7px;
+  background: #efedf4;
+  flex: 1;
+}
+.gauge i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+}
+#table th:nth-child(2) {
+  text-align: left;
+}
+#tableNote {
+  align-items: baseline;
+}
+#tableNote button {
+  flex: none;
+}
+@media (max-width: 1170px) {
+  .score {
+    padding: 12px;
+    font-size: 11.5px;
+  }
+  dl > div {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 1010px) {
+  #mapPanel .select-wrap {
+    flex: 1;
+  }
+  #indicator {
+    width: 100%;
+  }
+}
+@media (max-width: 845px) {
+  .hero:after {
+    background: linear-gradient(93deg, #eeeafa 12%, #eeeafad9 40%, transparent 81%);
+  }
+  #mapPanel:not(.expanded) #canvas {
+    min-height: clamp(285px, 52vw, 400px);
+  }
+  .score {
+    font-size: 13px;
+  }
+  .score div:last-child {
+    font-size: 12px;
+  }
+  dl > div {
+    font-size: 13px;
+  }
+}
+@media (max-width: 680px) {
+  .hero:after {
+    background: linear-gradient(106deg, #eeeafa 10%, #eeeafab5 45%, transparent 95%);
+  }
+  #byline {
+    max-width: min(82%, 390px);
+  }
+  .year {
+    min-height: 33px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .minor-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .select-wrap select {
+    font-size: 12px;
+  }
+  .legend-single span {
+    font-size: 10px;
+  }
+  .score {
+    font-size: 12px;
+  }
+  #analysisPanel .cardhead {
+    min-height: 57px;
+  }
+  .legend-single {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .score div:last-child {
+    font-size: 11.5px;
+  }
+  #mapCaption .tiny {
+    font-size: 11.5px;
+  }
+  #table th:nth-child(n + 3),
+  #table td:nth-child(n + 3) {
+    display: none;
+  }
+  .gauge {
+    min-width: 0;
+  }
+  #table th:nth-child(2) {
+    text-align: right;
+    white-space: normal;
+  }
+  #table td:last-child {
+    text-align: right;
+  }
+  #table td button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+    white-space: normal;
+  }
+  #table td .place {
+    flex-shrink: 0;
+    text-align: center;
+  }
+  #table :is(td, th) {
+    font-size: 11.5px;
+    padding: 11px 12px;
+  }
+  .gauge span {
+    display: none;
+  }
+  .gauge {
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 425px) {
+  #indicator {
+    padding: 0 23px 0 10px;
+    font-size: 11.5px;
+  }
+  #mapPanel .select-wrap svg:first-child {
+    display: none;
+  }
+  #analysisPanel {
+    padding-inline: 12px;
+  }
+  .categories,
+  .score div:last-child {
+    font-size: 11px;
+  }
+  .score b {
+    font-size: 20px;
+  }
+  .score strong {
+    padding: 4px 6px;
+  }
+  .score {
+    padding: 11px;
+  }
+  .legend-single span {
+    font-size: 9.5px;
+  }
+  dl > div {
+    font-size: 12px;
+  }
+
+  #tableTitle {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .score {
+    display: grid;
+    gap: 7px;
+  }
+  .score div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+    flex-wrap: wrap;
+  }
+  #metrics .kpi-value {
+    font-size: 17px;
+  }
+  .legend-single span {
+    font-size: 9px;
+  }
+  #table :is(th, td) {
+    padding-inline: 8px;
+  }
+  #tableTitle .icon {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  .expanded #tags {
+    display: none;
+  }
+  .expanded .legend {
+    padding: 7px 13px;
+  }
+  .expanded .legend b {
+    display: none;
+  }
+  .expanded #mapCaption {
+    display: none;
+  }
+}
